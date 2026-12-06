@@ -776,37 +776,71 @@ section.block>p.lead{margin-top:12px}
 .trvals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .trvals div{border-radius:14px;padding:10px 6px;background:color-mix(in srgb,var(--c) 14%,var(--surface));border:2px solid var(--c);text-align:center;display:flex;flex-direction:column;gap:2px}
 .trvals span{font:700 .8rem var(--f-mono)}.trvals b{font:800 clamp(1.05rem,2.6vw,1.4rem) var(--f-mono)}.trvals small{font:600 .72rem var(--f-mono);color:var(--muted)}
-/* ---------- Truco del % (tachar dos ceros) ---------- */
-.pctrick{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:250px;color:#FFFFFF}
-.pkrow{display:flex;align-items:center;gap:16px;flex-wrap:nowrap;justify-content:center;font:800 54px/1 var(--f-mono)}
-@media (max-width:600px){.pkrow{zoom:.62}}
-.pkpct{position:relative;width:max(210px,calc(var(--d)*34px + 96px));height:160px}
-.pkpct>*{position:absolute;transition:left .8s cubic-bezier(.3,1.25,.5,1),top .8s cubic-bezier(.3,1.25,.5,1),width .8s,height .8s,transform .8s cubic-bezier(.3,1.25,.5,1),opacity .6s,border-width .8s,box-shadow .3s}
-.pknum{left:0;top:52px;line-height:1}
-.pkpct .o1,.pkpct .o2{width:20px;height:20px;border:5px solid #FFE15A;border-radius:50%}
-.pkpct .o1{left:calc(var(--d)*34px + 14px);top:50px}
-.pkpct .sl{left:calc(var(--d)*34px + 6px);top:83px;width:74px;height:7px;border-radius:4px;background:#FFE15A;transform:rotate(-58deg)}
-.pkpct .o2{left:calc(var(--d)*34px + 54px);top:100px}
-.pkpct .one{left:52px;top:100px;opacity:0;color:#FFE15A;line-height:1}
-.pkpct.hi .o1,.pkpct.hi .o2{box-shadow:0 0 0 8px rgba(255,225,90,.35)}
-.pkpct.hi .sl{box-shadow:0 0 0 6px rgba(255,225,90,.35)}
-.pkpct.fr .pknum{left:50%;top:0;transform:translateX(-50%)}
-.pkpct.fr .sl{left:calc(50% - 80px);top:66px;width:160px;transform:rotate(0)}
-.pkpct.fr .one{opacity:1;left:calc(50% - 58px);top:88px}
-.pkpct.fr .o1{left:calc(50% - 22px);top:88px;width:34px;height:54px;border-width:7px}
-.pkpct.fr .o2{left:calc(50% + 18px);top:88px;width:34px;height:54px;border-width:7px}
-.pkop{color:#7CF0FF}
-.pkprod{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font:800 clamp(2rem,6vw,3rem)/1.1 var(--f-mono);min-height:1.3em}
-.pkin{display:inline-block;animation:popin .5s cubic-bezier(.2,1.4,.4,1) backwards}
-.pkprod .x{position:relative;display:inline-block;color:#FF9BCB}
-.pkprod .x::after{content:"";position:absolute;left:-6px;right:-6px;top:48%;height:6px;border-radius:3px;background:#FF5C7A;transform:rotate(-24deg) scaleX(0);transform-origin:left center;animation:pkstrike .45s forwards;animation-delay:var(--dl)}
-@keyframes pkstrike{to{transform:rotate(-24deg) scaleX(1)}}
-.pkprod .arr{color:#7CF0FF}
-.pkprod .pkres{color:#FFE15A;display:inline-block}
-.pkprod .dot{display:inline-block;color:#FF9BCB;animation:pkdot .9s cubic-bezier(.3,1.4,.5,1) .2s backwards}
-@keyframes pkdot{from{transform:translate(70px,-40px);opacity:0}}
-.pkprod .hop{font-size:.5em;color:#FF9BCB}
-@media (prefers-reduced-motion:reduce){.pkprod .x::after{transform:rotate(-24deg)}}
+/* ---------- Truco del % (tachar dos ceros, estilo neón del video) ---------- */
+.pcscreen.neon{background:radial-gradient(120% 85% at 50% 35%,#1E1858 0%,#0E0C30 55%,#06051A 100%)}
+.pcscreen.neon::before{background-image:linear-gradient(rgba(130,150,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(130,150,255,.08) 1px,transparent 1px);background-size:26px 26px}
+.pcscreen.neon .pcstep{align-self:flex-start;color:#C9C2FF;border:2px solid #7C6BFF;border-radius:999px;padding:3px 12px;box-shadow:0 0 12px rgba(124,107,255,.55);background:rgba(20,16,60,.7)}
+.pcscreen.neon .pccap .hl{background:#FFC83D;color:#1A1033;padding:0 .22em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pctrick{color:#FFFFFF}
+.nz{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:300px;padding:6px 0 76px}
+.nz>*{transition:opacity .5s,filter .5s}
+.nz.dim>:not(.nzm){opacity:.18;filter:blur(3px)}
+.nzL{font:800 clamp(1.9rem,8.6vw,3.3rem)/1.15 var(--f-mono);color:#EAF8FF;text-shadow:0 0 6px #49D3FF,0 0 22px rgba(30,160,255,.75);white-space:nowrap}
+.nzL.in{animation:popin .55s cubic-bezier(.2,1.4,.4,1)}
+.nzL .pc{color:#FF6FA5;text-shadow:0 0 6px #FF2F7A,0 0 22px rgba(255,47,122,.75)}
+.nzL .de{font:700 .74em var(--f-display);margin:0 .28em}
+.nzL2{font-size:clamp(1.6rem,7vw,2.6rem)}
+.nzL3{font-size:clamp(2.3rem,10.5vw,3.9rem);min-height:1.25em;display:flex;align-items:center;gap:.08em}
+.nz .z{position:relative;display:inline-block}
+.nz .z.x{animation:nzred .3s var(--dl) forwards}
+.nz .z.x.done{animation:none;color:#FF9CBC;text-shadow:0 0 6px rgba(255,60,110,.6)}
+@keyframes nzred{to{color:#FF9CBC;text-shadow:0 0 6px rgba(255,60,110,.6)}}
+.nz .z.x::after{content:"";position:absolute;left:-12%;right:-12%;top:47%;height:.12em;border-radius:99px;background:#FF3B5C;box-shadow:0 0 8px #FF3B5C,0 0 18px rgba(255,59,92,.7);transform:rotate(-32deg) scaleX(0);transform-origin:left center;animation:nzstrike .38s var(--dl) forwards}
+.nz .z.x.done::after{animation:none;transform:rotate(-32deg)}
+@keyframes nzstrike{to{transform:rotate(-32deg) scaleX(1)}}
+.nz .z.x::before{content:"";position:absolute;left:50%;top:50%;width:1.1em;height:1.1em;margin:-.55em 0 0 -.55em;border:3px solid #5FE1FF;border-radius:50%;box-shadow:0 0 10px #22B8FF,inset 0 0 8px rgba(34,184,255,.5);opacity:0;animation:nzring .85s calc(var(--dl) - .75s) both}
+.nz .z.x.done::before{display:none}
+@keyframes nzring{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(1.1)}}
+.nz .spk{position:absolute;right:-.32em;top:-.36em;width:.56em;height:.56em;border-radius:50%;background:repeating-conic-gradient(#FFC46B 0 7deg,transparent 7deg 45deg);-webkit-mask:radial-gradient(circle,transparent 32%,#000 34%);mask:radial-gradient(circle,transparent 32%,#000 34%);opacity:0;animation:nzspk .55s calc(var(--dl) + .3s) both;pointer-events:none}
+@keyframes nzspk{0%{opacity:0;transform:scale(.2)}5%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.nzq{display:inline-grid;place-items:center;width:.8em;height:.8em;margin-left:.1em;border:3px dashed #9C7BFF;border-radius:50%;font:800 .36em var(--f-mono);color:#C9B8FF;text-shadow:none;box-shadow:0 0 10px rgba(156,123,255,.45);animation:nzq 1.2s ease-in-out infinite alternate}
+@keyframes nzq{to{transform:rotate(14deg) scale(1.06)}}
+.nzdot{color:#FFD84A;text-shadow:0 0 8px #FFB800;display:inline-block;margin:0 -.18em;animation:popin .4s cubic-bezier(.2,1.6,.4,1)}
+.nzres{position:relative;color:#FFD84A;text-shadow:0 0 8px #FFB800,0 0 26px rgba(255,184,0,.7);animation:popin .6s cubic-bezier(.2,1.5,.4,1)}
+.nzres::before{content:"";position:absolute;left:50%;top:50%;width:2em;height:2em;margin:-1em 0 0 -1em;border:3px solid #FFD84A;border-radius:50%;box-shadow:0 0 16px #FFB800;opacity:0;animation:nzboom 1.1s .1s ease-out}
+@keyframes nzboom{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.7);opacity:0}}
+/* intro: el % se convierte en dos ceros */
+.nzI{position:relative;width:240px;height:150px;margin-top:6px}
+.nzI>*{position:absolute;transition:all .85s cubic-bezier(.3,1.3,.5,1)}
+.nzI .o{left:58px;top:16px;width:30px;height:30px;border:7px solid #FF6FA5;border-radius:50%;box-shadow:0 0 10px #FF2F7A,inset 0 0 8px rgba(255,47,122,.6);display:flex;align-items:center;justify-content:center;gap:9px}
+.nzI .o2{left:152px;top:104px}
+.nzI .o b{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:inset 2px 2px 0 1px #2A0B22;opacity:0;transition:opacity .4s .4s}
+.nzI .o u{display:none;text-decoration:none;font:800 14px var(--f-mono);color:#FF9CBC;letter-spacing:4px}
+.nzI .sl{left:50px;top:71px;width:140px;height:9px;border-radius:9px;background:#FF6FA5;box-shadow:0 0 10px #FF2F7A,0 0 24px rgba(255,47,122,.6);transform:rotate(-56deg)}
+.nzI.b .o{width:62px;height:84px;top:32px}
+.nzI.b .o1{left:16px}.nzI.b .o2{left:162px}
+.nzI.b .o b{opacity:1}
+.nzI.b .sl{left:76px;width:88px;transform:rotate(-66deg)}
+.nzI.c .sl{left:-2px;width:244px;background:#FF3B5C;box-shadow:0 0 10px #FF3B5C,0 0 26px rgba(255,59,92,.8);transform:rotate(-15deg)}
+.nzI.c .o b{display:none}.nzI.c .o u{display:block}
+.nzEq{min-height:1.2em}
+/* mascota: un cerito */
+.nzm{position:absolute;left:2px;bottom:2px;width:58px;height:70px;color:#6FE3FF;transition:left .7s cubic-bezier(.3,1.3,.5,1),bottom .7s cubic-bezier(.3,1.3,.5,1),transform .7s cubic-bezier(.3,1.3,.5,1),color .4s;filter:drop-shadow(0 0 6px currentColor)}
+.nzm svg{width:100%;height:100%;overflow:visible;animation:nzbob 2.4s ease-in-out infinite}
+.nzm .bd{fill:#14204A;stroke:currentColor;stroke-width:4}
+.nzm .ms,.nzm .ar{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}
+.nzm .mo{fill:#2A0B16;stroke:currentColor;stroke-width:2.5;display:none}
+.nzm.panic{left:calc(50% - 29px);bottom:calc(50% - 20px);transform:scale(1.8);color:#FF4D6D}
+.nzm.panic .mo{display:block}.nzm.panic .ms{display:none}
+.nzm.panic svg{animation:nzshake .18s linear infinite}
+.nzm.happy svg{animation:nzhop .55s cubic-bezier(.3,1.6,.5,1) 3}
+.nzm .qb{position:absolute;left:calc(50% + var(--x) - 10px);top:calc(50% + var(--y) - 10px);width:20px;height:20px;border:2px dashed #FF4D6D;border-radius:50%;font:800 11px/16px var(--f-mono);font-style:normal;color:#FF8FA3;text-align:center;opacity:0;transition:opacity .3s}
+.nzm.panic .qb{opacity:1;animation:nzfloat 1.3s calc(var(--i)*-.2s) ease-in-out infinite alternate}
+@keyframes nzbob{50%{transform:translateY(-5px)}}
+@keyframes nzshake{25%{transform:translateX(-2px) rotate(-3deg)}75%{transform:translateX(2px) rotate(3deg)}}
+@keyframes nzhop{40%{transform:translateY(-16px) rotate(-6deg)}}
+@keyframes nzfloat{to{transform:translate(3px,-6px) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.nz .z.x::after{transform:rotate(-32deg)}.nz .z.x{color:#FF9CBC}.nz .z.x::before,.nz .spk{display:none}.nzm svg,.nzm .qb,.nzq{animation:none!important}}
 @media (max-width:1100px){.lab{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr)}
@@ -1877,14 +1911,14 @@ section.block>p.lead{margin-top:12px}
               <li><b>Por bloques:</b> saca el 10% (÷ 10) y el 1% (÷ 100) y júntalos. Es el método de la animación.</li>
               <li><b>Con decimal:</b> convierte el porcentaje a decimal y multiplica: 35% de 80 = 0.35 × 80 = 28.</li>
               <li><b>Regla de tres:</b> 80 es a 100% como x es a 35% → x = 80 × 35 ÷ 100 = 28.</li>
-              <li><b>Tachar dos ceros:</b> el símbolo % es una rayita con dos ceros, o sea ÷ 100. 35 × 80 = 2800 → tacho dos ceros → 28.</li>
+              <li><b>Tachar dos ceros:</b> el símbolo % esconde dos ceros. En 4% de 200 tacho los dos ceros del 200 → 4 × 2 = 8. Si no hay ceros suficientes, multiplico y tacho los que falten en el resultado; si ya no hay, el punto decimal salta un lugar a la izquierda por cada cero que falta (2% de 324 → 648 → 6.48).</li>
             </ol>
           </div>
         </div>
 
         <section class="block" id="pc-anim">
           <h2>Mira cómo se calcula</h2>
-          <p class="lead">Escribe un porcentaje y una cantidad, elige el método y presiona Reproducir. Con <b>bloques</b>, el total se parte en pedazos de 10% y de 1%. Con el <b>truco</b>, el símbolo % se convierte en ÷100: multiplicas y tachas dos ceros.</p>
+          <p class="lead">Escribe un porcentaje y una cantidad, elige el método y presiona Reproducir. Con <b>bloques</b>, el total se parte en pedazos de 10% y de 1%. Con el <b>truco</b>, el % esconde dos ceros: los tachas, multiplicas lo que queda y, si faltan ceros, mueves el punto.</p>
           <div class="sqctl" style="margin-bottom:12px">
             <div class="calcrow">
               <label class="pcin"><span>¿Cuánto es el</span><input id="pcP" type="number" min="1" max="100" value="35" aria-label="Porcentaje"><b>%</b></label>
@@ -4246,7 +4280,7 @@ const f2=v=>fmt(+(+v).toFixed(2),2);
 const r2=v=>+(+v).toFixed(2);
 $('#pcGrid').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<25?'on':''}"></i>`).join('');
 $('#pcBar').insertAdjacentHTML('afterend','<div class="pctot" id="pcTotRow"></div>');
-const PC={p:35,N:80,T:3,u:5,steps:[],i:0,timer:0,playing:false,done:new Set(),mode:'b'};
+const PC={p:35,N:80,T:3,u:5,steps:[],i:0,timer:0,playing:false,done:new Set(),mode:'b',tt:[]};
 function pcBuild(){let p=Math.round(+$('#pcP').value||0),N=+$('#pcN').value||0;p=Math.max(1,Math.min(100,p));if(!(N>0))N=80;$('#pcP').value=p;$('#pcN').value=N;if(PC.mode==='t'){pcBuildTrick(p,N);return}
   const T=Math.floor(p/10),u=p%10,ten=N/10,one=N/100,res=N*p/100;Object.assign(PC,{p,N,T,u});
   $('#pcBar').innerHTML=Array.from({length:10},(_,i)=>`<div class="blk" style="--d:${(i*.07).toFixed(2)}s"><small>10%</small><b>${f2(ten)}</b></div>`).join('');
@@ -4261,7 +4295,7 @@ function pcBuild(){let p=Math.round(+$('#pcP').value||0),N=+$('#pcN').value||0;p
   if(T>0&&u>0)S.push({l:`Paso ${n++} · Suma`,c:'Juntamos los dos pedazos:',st:2,tens:1,zoom:1,sum:`${T*10}% + ${u}% = ${f2(T*ten)} + ${f2(u*one)} = ${f2(res)}`});
   S.push({l:'Resultado',c:`El ${p}% de ${f2(N)} es <span class="hl">${f2(res)}</span>`,st:2,tens:1,zoom:u>0?1:0,fin:1,sum:`${f2(res)}<small>Comprueba con decimal: ${f2(p/100)} × ${f2(N)} = ${f2(res)}</small>`});
   PC.steps=S;$('#pcDots').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-label="Ir al paso ${i+1}"></button>`).join('');pcShow(0)}
-function pcShow(i){PC.i=i;const s=PC.steps[i],bar=$('#pcBar'),trick=PC.mode==='t';bar.hidden=trick;$('#pcTotRow').hidden=trick;$('#pcTrick').hidden=!trick;if(trick)pcTrickState(s);
+function pcShow(i){PC.i=i;const s=PC.steps[i],bar=$('#pcBar'),trick=PC.mode==='t';bar.hidden=trick;$('#pcTotRow').hidden=trick;$('#pcTrick').hidden=!trick;$('#pcScreen').classList.toggle('neon',trick);nzClear();if(trick)pcTrickState(s);
   $('#pcStepLbl').textContent=`${s.l} · ${i+1} de ${PC.steps.length}`;$('#pcCap').innerHTML=s.c;
   bar.classList.toggle('full',s.st>=1);bar.classList.toggle('split',s.st>=2);
   [...bar.children].forEach((b,k)=>{b.classList.toggle('on',!!s.tens&&k<PC.T);b.classList.toggle('pick',!!s.zoom&&k===PC.T)});
@@ -4271,42 +4305,64 @@ function pcShow(i){PC.i=i;const s=PC.steps[i],bar=$('#pcBar'),trick=PC.mode==='t
   $('#pcPrev').disabled=i===0;$('#pcNext').disabled=i===PC.steps.length-1;
   if(s.fin){burstAt($('#pcSum'),40);snd('lvl');const key=PC.mode+PC.p+'|'+PC.N;if(!PC.done.has(key)){PC.done.add(key);xp(3,null,true)}}else if(i)snd('pop')}
 function pcPause(){clearTimeout(PC.timer);PC.playing=false;$('#pcPlay').textContent='▶ Reproducir'}
-function pcTick(){PC.timer=setTimeout(()=>{if(!PC.playing)return;if(PC.i<PC.steps.length-1){pcShow(PC.i+1);pcTick()}else pcPause()},REDUCE?2200:3000)}
+function pcTick(){PC.timer=setTimeout(()=>{if(!PC.playing)return;if(PC.i<PC.steps.length-1){pcShow(PC.i+1);pcTick()}else pcPause()},PC.steps[PC.i].dur||(REDUCE?2200:3000))}
 $('#pcPlay').addEventListener('click',()=>{if(PC.playing){pcPause();return}if(PC.i>=PC.steps.length-1)pcShow(0);PC.playing=true;$('#pcPlay').textContent='⏸ Pausa';pcTick()});
 $('#pcPrev').addEventListener('click',()=>{pcPause();if(PC.i>0)pcShow(PC.i-1)});
 $('#pcNext').addEventListener('click',()=>{pcPause();if(PC.i<PC.steps.length-1)pcShow(PC.i+1)});
 $('#pcDots').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){pcPause();pcShow(+b.dataset.i)}});
 ['#pcP','#pcN'].forEach(id=>$(id).addEventListener('change',()=>{pcPause();pcBuild()}));
-$('#pcPresets').innerHTML=[[35,80],[15,60],[25,200],[8,50],[70,340],[12,250],[5,90],[100,45]].map(([p,n])=>`<button class="chip2" data-p="${p}" data-n="${n}">${p}% de ${n}</button>`).join('');
+$('#pcPresets').innerHTML=[[35,80],[4,200],[30,50],[8,50],[3,120],[2,324],[70,340],[100,45]].map(([p,n])=>`<button class="chip2" data-p="${p}" data-n="${n}">${p}% de ${n}</button>`).join('');
 $('#pcPresets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;$('#pcP').value=b.dataset.p;$('#pcN').value=b.dataset.n;pcPause();pcBuild();PC.playing=true;$('#pcPlay').textContent='⏸ Pausa';pcTick()});
 pcBuild();
 
 /* Truco del video: el % significa "tachar dos ceros" */
 const pl=v=>String(+(+v).toFixed(4));
-function pcBuildTrick(p,N){Object.assign(PC,{p,N});const prod=+(p*N).toFixed(6),res=+(prod/100).toFixed(6),zeros=Number.isInteger(prod)&&prod%100===0&&prod>0;
-  $('#pcTrick').innerHTML=`<div class="pkrow"><div class="pkpct" style="--d:${String(p).length}"><span class="pknum">${p}</span><span class="o1"></span><span class="sl"></span><span class="o2"></span><span class="one">1</span></div><span class="pkop">×</span><span class="pkN">${f2(N)}</span></div><div class="pkprod" id="pkProd" aria-live="polite"></div>`;
-  PC.prod=prod;PC.res=res;PC.zeros=zeros;
-  PC.steps=[{l:'El problema',c:`¿Cuánto es el <span class="hl">${p}%</span> de <span class="hl">${f2(N)}</span>?`,tk:0},
-    {l:'Paso 1 · Mira el símbolo',c:'El símbolo <span class="hl">%</span> es una rayita con <span class="hl">dos ceros</span>.',tk:1},
-    {l:'Paso 2 · % significa dividir entre 100',c:`La rayita se acuesta y los dos ceros se ponen abajo con un 1: <span class="hl">${p}% = ${p}/100</span>`,tk:2},
-    {l:'Paso 3 · Multiplica',c:`Multiplica los números como si no hubiera %: ${p} × ${f2(N)} = <span class="hl">${pl(prod)}</span>`,tk:3},
-    {l:'Paso 4 · '+(zeros?'Tacha dos ceros':'Recorre el punto'),c:zeros?`Dividir entre 100 es <span class="hl">tachar dos ceros</span>: ${pl(prod)} → ${pl(res)}`:`Aquí no hay dos ceros que tachar: <span class="hl">recorre el punto decimal dos lugares</span> a la izquierda. ${pl(prod)} → ${pl(res)}`,tk:4},
-    {l:'Resultado',c:`El ${p}% de ${f2(N)} es <span class="hl">${pl(res)}</span>`,tk:5,fin:1,sum:`${pl(res)}<small>Comprueba con el método de bloques: da lo mismo.</small>`}];
-  $('#pcDots').innerHTML=PC.steps.map((s,i)=>`<button data-i="${i}" aria-label="Ir al paso ${i+1}"></button>`).join('');pcShow(0)}
-function pcTrickState(s){const pk=$('#pcTrick .pkpct'),pr=$('#pkProd');if(!pk)return;pk.classList.toggle('hi',s.tk===1);pk.classList.toggle('fr',s.tk>=2);
-  const P=String(PC.prod),digs=t=>[...t].map(ch=>`<span>${ch}</span>`).join('');
-  if(s.tk<3){pr.innerHTML='';return}
-  if(s.tk===3){pr.innerHTML=`<span class="pkin">${digs(P)}</span>`;return}
-  if(pr.dataset.done===String(PC.p+'|'+PC.N)&&s.tk===5)return;
-  if(PC.zeros){const a=P.slice(0,-2);pr.innerHTML=`<span class="pkin">${digs(a)}<span class="x" style="--dl:.1s">0</span><span class="x" style="--dl:.5s">0</span></span><span class="arr">→</span><span class="pkres pkin" style="animation-delay:.9s">${pl(PC.res)}</span>`}
-  else{const R=pl(PC.res),i=R.indexOf('.');pr.innerHTML=`<span class="pkin" style="opacity:.6">${digs(P)}</span><span class="arr">→</span><span class="pkres">${i<0?R:`${R.slice(0,i)}<b class="dot">.</b>${R.slice(i+1)}`}</span><span class="hop" aria-hidden="true">↶↶</span>`}
-  pr.dataset.done=String(PC.p+'|'+PC.N)}
+/* Truco del video (@drboneredmir): el % esconde dos ceros → tachar dos ceros */
+function nzClear(){(PC.tt||[]).forEach(clearTimeout);PC.tt=[]}
+function nzTz(v){if(!Number.isInteger(v)||v<=0)return 0;let z=0;while(v%10===0){v/=10;z++}return z}
+function nzPlan(p,N){let need=2;const cp=Math.min(need,nzTz(p));need-=cp;const cn=Math.min(need,nzTz(N));need-=cn;
+  const a=p/10**cp,b=+(N/10**cn).toFixed(6),prod=+(a*b).toFixed(6),cq=Math.min(need,nzTz(prod));need-=cq;
+  return{p,N,cp,cn,a,b,prod,cq,mv:need,prod2:+(prod/10**cq).toFixed(6),res:+(p*N/100).toFixed(6)}}
+function nzWhere(P){const p=P.p,N=pl(P.N);if(P.cp&&P.cn)return`un cero del ${p} y uno del ${N}`;if(P.cn===2)return`los dos ceros del ${N}`;if(P.cp===2)return`los dos ceros del ${p}`;if(P.cn)return`el cero del ${N}`;return`el cero del ${p}`}
+const NZPH={intro:0,prob:1,cross:2,mul:3,cq:4,panic:5,move:6,res:7};
+function pcBuildTrick(p,N){nzClear();const P=nzPlan(p,N);Object.assign(PC,{p,N,nz:P});const H=t=>`<span class="hl">${t}</span>`,Ns=pl(N),S=[];
+  S.push({l:'El secreto del %',c:`El símbolo ${H('%')} esconde ${H('dos ceros')}… y significa ${H('tacharlos')}.`,k:'intro',dur:4600});
+  S.push({l:'El problema',c:`¿Cuánto es el ${H(p+'%')} de ${H(Ns)}? Busca ceros para tachar.`,k:'prob'});
+  if(P.cp+P.cn){let c;if(P.cp&&P.cn)c=`Un cero en el ${p} y un cero en el ${Ns}: ${H('tacho uno… y tacho el otro')}.`;
+    else if(P.cn===2)c=`El ${Ns} tiene dos ceros: ${H('tacho uno… y tacho el otro')}.`;else if(P.cp===2)c=`El ${p} trae los dos ceros: ${H('los tacho')}.`;
+    else c=`Solo hay ${H('un cero')} (${nzWhere(P)}): lo tacho. Me falta otro… lo busco después.`;
+    if(P.cp+P.cn===2)c+=' Ya usé los dos ceros del %, así que el % también se tacha.';S.push({l:'Tacha ceros',c,k:'cross',dur:4200})}
+  S.push({l:'Multiplica',c:`${P.cp+P.cn?'Multiplica lo que quedó':'No hay ceros que tachar todavía. Multiplica'}: ${P.a} × ${pl(P.b)} = ${H(pl(P.prod))}`,k:'mul'});
+  if(P.cq)S.push({l:'Tacha el que falta',c:`Todavía falta${P.cq>1?'n dos ceros':' un cero'} que tachar: ${P.cq>1?'los':'el'} del ${pl(P.prod)}. ${H('¡Tachado!')}`,k:'cq',dur:3400});
+  if(P.mv){S.push({l:'¿Y si ya no hay ceros?',c:`Pero… ¿y si no queda ningún cero que tachar? ${H('¡Que no cunda el pánico!')}`,k:'panic',dur:2800});
+    S.push({l:'Mueve el punto',c:`Por cada cero que falta, el ${H('punto decimal')} salta un lugar a la izquierda: ${P.mv>1?'uno… ¡dos!':'¡uno!'}`,k:'move',dur:4200})}
+  S.push({l:'Resultado',c:`El ${p}% de ${Ns} es ${H(pl(P.res))}`,k:'res',fin:1,sum:`${pl(P.res)}<small>Compruébalo con el método de bloques: da lo mismo.</small>`});
+  let j=0;S.forEach(s=>{if(!['intro','prob','res','panic'].includes(s.k))s.l=`Paso ${++j} · ${s.l}`});
+  PC.steps=S;$('#pcDots').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-label="Ir al paso ${i+1}"></button>`).join('');pcShow(0)}
+function nzNum(str,c,st,d0){const n=str.length;let o='';for(let i=0;i<n;i++){if(st&&c&&i>=n-c){const dl=(d0+(i-(n-c))*.9).toFixed(2);o+=`<span class="z x${st===2?' done':''}" style="--dl:${dl}s">${str[i]}${st===1?'<i class="spk"></i>':''}</span>`}else o+=str[i]}return o}
+const NZM=c=>`<div class="nzm ${c}" aria-hidden="true">${[[-34,-24],[34,-30],[-40,14],[40,12],[-14,-44],[16,-48]].map(([x,y],i)=>`<i class="qb" style="--x:${x}px;--y:${y}px;--i:${i}">?</i>`).join('')}<svg viewBox="0 0 60 72"><path class="ar" d="M12 40 L3 48 M48 38 L57 28 M24 58 L22 69 M36 58 L38 69"/><ellipse class="bd" cx="30" cy="34" rx="19" ry="25"/><circle cx="23" cy="30" r="4.6" fill="#fff"/><circle cx="37" cy="30" r="4.6" fill="#fff"/><circle cx="24" cy="31" r="2.3" fill="#0B0A2A"/><circle cx="38" cy="31" r="2.3" fill="#0B0A2A"/><path class="ms" d="M23 43 Q30 49 37 43"/><ellipse class="mo" cx="30" cy="45" rx="3.6" ry="4.6"/></svg></div>`;
+function nzMoved(D,q,j){let d=D,q2=q-j;if(q2<1){d='0'.repeat(1-q2)+d;q2=1}return`${d.slice(0,q2)}<b class="nzdot">.</b>${d.slice(q2)}`}
+function pcTrickState(s){const T=$('#pcTrick'),P=PC.nz;if(!P)return;const cur=NZPH[s.k],st=ph=>cur<ph?0:cur===ph?1:2,go=(f,t)=>PC.tt.push(setTimeout(f,REDUCE?0:t));
+  if(s.k==='intro'){T.innerHTML=`<div class="nz"><div class="nzI"><span class="o o1"><b></b><b></b><u>× ×</u></span><span class="sl"></span><span class="o o2"><b></b><b></b><u>× ×</u></span></div><div class="nzL nzEq"></div>${NZM('')}</div>`;
+    const I=T.querySelector('.nzI'),E=T.querySelector('.nzEq');go(()=>I.classList.add('b'),350);go(()=>{I.classList.add('c');snd('pop')},1700);
+    go(()=>{E.innerHTML=`<span class="pc">%</span> = <span class="z x" style="--dl:.2s">0<i class="spk"></i></span><span class="z x" style="--dl:.65s">0<i class="spk"></i></span>`},2500);return}
+  const pctPh=P.cp+P.cn===2?2:P.mv?6:4,ps=st(pctPh),pdl=pctPh===2?.9+(P.cp+P.cn)*.9:pctPh===4?.9+P.cq*.9:.9+P.mv*.9,cs=st(2);
+  const pct=`<span class="pc${ps?` z x${ps===2?' done':''}`:''}" style="--dl:${pdl.toFixed(2)}s">%${ps===1?'<i class="spk"></i>':''}</span>`;
+  const L1=`<div class="nzL nzL1${cur===1?' in':''}">${nzNum(String(P.p),P.cp,cs,.8)}${pct}<span class="de">de</span>${nzNum(pl(P.N),P.cn,cs,.8+P.cp*.9)}</div>`;
+  const L2=cur>=3?`<div class="nzL nzL2${cur===3?' in':''}">${pl(P.a)} × ${pl(P.b)} = <span class="nzpr">${nzNum(pl(P.prod),P.cq,st(4),.8)}</span></div>`:'';
+  const s2=pl(P.prod2),D=s2.replace('.',''),q=s2.includes('.')?s2.indexOf('.'):s2.length,qs=n=>'<span class="nzq">?</span>'.repeat(n);
+  let L3='';if(cur===7)L3=`<span class="nzres">${pl(P.res)}</span>`;else if(cur===5)L3=`${D.slice(0,q)}${D.slice(q)?'<b class="nzdot">.</b>'+D.slice(q):''}${qs(P.mv)}`;
+  else if(cur===6)L3=REDUCE?nzMoved(D,q,P.mv):`${nzMoved(D,q,0)}${qs(P.mv)}`;
+  T.innerHTML=`<div class="nz${cur===5?' dim':''}">${L1}${L2}<div class="nzL nzL3">${L3}</div>${NZM(cur===5?'panic':cur===7?'happy':'')}</div>`;
+  if(cur===6&&!REDUCE){const L=T.querySelector('.nzL3');for(let j=1;j<=P.mv;j++)go(()=>{L.innerHTML=nzMoved(D,q,j)+qs(P.mv-j);snd('pop')},j*900)}}
 $('#pcMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;PC.mode=b.dataset.m;$('#pcMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pcPause();pcBuild();snd('pop')});
-function pcE6(p,N){const prod=p*N,res=prod/100;return{tag:'Tachar dos ceros',title:`Calcula el ${p}% de ${N} con el truco del símbolo %`,steps:[
-    {t:'c',o:shuffle(['÷ 100','× 100','+ 100']),a:'÷ 100',p:'El símbolo % es una rayita con dos ceros. ¿Qué significa?',h:'Porcentaje es "por cada cien".',ok:`% = ÷ 100, así que ${p}% = ${p}/100.`},
-    {t:'n',a:prod,p:`Multiplica sin el %: ${p} × ${N} = ?`,h:`Multiplica ${p} × ${N}.`,ok:`${p} × ${N} = ${prod}`},
-    {t:'n',a:res,p:`Ahora tacha dos ceros (÷ 100): ${prod} → ?`,h:'Quita los dos ceros del final.',ok:`${prod} → ${res}`}],
-    done:`${p}% de ${N} = ${p} × ${N} ÷ 100 = ${prod} ÷ 100 = <b>${res}</b>`}}
+function pcE6(p,N){const P=nzPlan(p,N),A=pl(P.a),B=pl(P.b),steps=[
+    {t:'c',o:shuffle(['2 ceros','1 cero','3 ceros']),a:'2 ceros',p:'El símbolo % esconde ceros que hay que tachar. ¿Cuántos?',h:'Mira el %: tiene dos circulitos, uno arriba y uno abajo.',ok:'% = 00: hay que tachar dos ceros.'},
+    {t:'n',a:P.prod,tol:1e-6,p:`${P.cp+P.cn?`Tacha ${nzWhere(P)}.`:'No hay ceros que tachar en los números.'} Multiplica lo que queda: ${A} × ${B} = ?`,h:`Multiplica ${A} × ${B}.`,ok:`${A} × ${B} = ${pl(P.prod)}`}];
+  if(P.cq||P.mv){const what=[P.cq?`tacha ${P.cq>1?'los dos ceros':'el cero'} del ${pl(P.prod)}`:'',P.mv?`mueve el punto ${P.mv>1?'dos lugares':'un lugar'} a la izquierda`:''].filter(Boolean).join(' y ');
+    steps.push({t:'n',a:P.res,tol:1e-6,p:`Aún falta${P.cq+P.mv>1?'n':''} ${P.cq+P.mv>1?'ceros':'un cero'}: ${what}. ¿Cuál es el resultado?`,h:P.mv?'Cada cero que falta = el punto salta un lugar a la izquierda.':'Quita el cero del final.',ok:`${pl(P.prod)} → ${pl(P.res)}`})}
+  return{tag:'Tachar dos ceros',title:`Calcula el ${p}% de ${pl(N)} con el truco de tachar dos ceros`,steps,
+    done:`${p}% de ${pl(N)} → ${A} × ${B} = ${pl(P.prod)}${P.cq||P.mv?` → ${pl(P.res)}`:''} · Resultado: <b>${pl(P.res)}</b>`}}
 
 /* Tienda */
 let pcMode='d',pcPct=25;
@@ -4359,9 +4415,9 @@ function pcE5(a,b){const r=r2(a*b/100);return{tag:'Truco del intercambio',title:
     {t:'n',a:r,p:`Calcula el ${b}% de ${a}:`,h:b===50?`El 50% es la mitad de ${a}.`:b===25?`El 25% es la cuarta parte de ${a}.`:`${a} × ${b} ÷ 100.`,ok:`= ${f2(r)}`}],
     done:`${a}% de ${b} = ${b}% de ${a} = <b>${f2(r)}</b>`}}
 StepSet({key:'pcx',list:'#pcList',prog:'#pcProg',progTxt:'#pcProgTxt',btn:'#pcNew',
-  def:()=>[pcE1(35,80),pcE6(15,60),pcE2(480,25,'Una mochila'),pcE3(250),pcE4(34,40),pcE5(8,50)],
+  def:()=>[pcE1(35,80),pcE6(30,50),pcE6(3,120),pcE2(480,25,'Una mochila'),pcE3(250),pcE4(34,40),pcE5(8,50)],
   gen:()=>{let p;do{p=rnd(11,95)}while(p%10===0);const t=pick([20,25,40,50]);
-    return[pcE1(p,pick([40,60,80,120,200,250,300])),pcE6(pick([5,15,25,35,45,55,65,75,85]),20*rnd(2,15)),pcE2(20*rnd(5,60),pick([10,15,20,25,30,40]),pick(['Unos tenis','Una sudadera','Unos audífonos','Una patineta'])),pcE3(pick([50,100,150,200,250,300,350,400,500])),pcE4(rnd(Math.ceil(t/2),t),t),pcE5(pick([4,8,12,16,18,24]),pick([25,50]))]}});
+    return[pcE1(p,pick([40,60,80,120,200,250,300])),pcE6(pick([2,3,4,8,12,15,25,30,40,70]),pick([45,50,60,80,120,200,250,324,340])),pcE2(20*rnd(5,60),pick([10,15,20,25,30,40]),pick(['Unos tenis','Una sudadera','Unos audífonos','Una patineta'])),pcE3(pick([50,100,150,200,250,300,350,400,500])),pcE4(rnd(Math.ceil(t/2),t),t),pcE5(pick([4,8,12,16,18,24]),pick([25,50]))]}});
 
 /* Juego: Rebajas relámpago */
 (function(){
