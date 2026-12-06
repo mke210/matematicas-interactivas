@@ -1,3 +1,4 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Portal de Matemáticas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -702,6 +703,70 @@ section.block>p.lead{margin-top:12px}
 .sticks div{display:flex;align-items:center;gap:12px}
 .sticks span{height:16px;border-radius:99px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .sticks b{font:800 1.5rem var(--f-mono)}
+/* ---------- Porcentajes ---------- */
+.hgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;max-width:260px}
+.hgrid.sm{max-width:200px;margin-top:6px}
+.hgrid i{aspect-ratio:1/1;border-radius:3px;background:var(--surface-2);border:1px solid var(--line);transition:background .25s}
+.hgrid i.on{background:var(--tc);border-color:var(--tc)}
+.pcin{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.pcin input{width:96px;font:800 1.3rem var(--f-mono);text-align:center;padding:6px;border:2px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink)}
+.pcin b{font:800 1.4rem var(--f-display);color:var(--accent)}
+.pcscreen{position:relative;border-radius:24px;overflow:hidden;color:#FFFFFF;padding:22px clamp(16px,3vw,32px) 18px;min-height:380px;display:flex;flex-direction:column;gap:16px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 85%,#0B0624),color-mix(in srgb,var(--tc) 35%,#0B0624));box-shadow:0 8px 0 color-mix(in srgb,var(--tc) 35%,#000),var(--shadow)}
+.pcscreen::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.12) 1.3px,transparent 1.5px);background-size:22px 22px}
+.pcstep{font:700 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#FFE15A}
+.pccap{font:800 clamp(1.3rem,3.6vw,2rem)/1.2 var(--f-display);min-height:2.4em}
+.pccap .hl{color:#FFE15A}
+.pcbar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:0;height:84px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.12);transition:gap .5s}
+.pcbar.sm{height:60px}
+.pcbar.split{gap:6px;background:transparent;overflow:visible}
+.pcbar .blk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.2);border-radius:0;transition:background .45s,transform .45s,border-radius .5s,box-shadow .45s;transition-delay:var(--d,0s);text-align:center;line-height:1.1;font-family:var(--f-mono)}
+.pcbar.full .blk{background:rgba(255,255,255,.34)}
+.pcbar.split .blk{border-radius:10px}
+.pcbar .blk small{font-size:clamp(.55rem,1.6vw,.78rem);opacity:0;transition:opacity .4s;transition-delay:var(--d,0s)}
+.pcbar .blk b{font-size:clamp(.7rem,2.2vw,1.05rem);opacity:0;transition:opacity .4s;transition-delay:var(--d,0s)}
+.pcbar.split .blk small,.pcbar.split .blk b{opacity:1}
+.pcbar .blk.on{background:#FFE15A;color:#1B1240;transform:translateY(-8px);box-shadow:0 8px 0 #B98A00}
+.pcbar .blk.on2{background:#7CF0FF;color:#1B1240;transform:translateY(-8px);box-shadow:0 8px 0 #0E7490}
+.pcbar .blk.pick{outline:4px dashed #7CF0FF;outline-offset:2px}
+.pcbar .blk.ghost{opacity:.35}
+.pctot{display:flex;justify-content:space-between;font:700 .85rem var(--f-mono);opacity:.9;margin-top:-8px}
+.pczoom{display:flex;flex-direction:column;gap:8px;animation:popin .45s cubic-bezier(.2,1.4,.4,1)}
+.pczl{font-size:.85rem;font-weight:600;color:#7CF0FF}
+.pcsum{font:800 clamp(1.4rem,4vw,2.2rem) var(--f-mono);text-align:center;min-height:1.4em}
+.pcsum small{display:block;font:600 .95rem var(--f-body);opacity:.9;margin-top:4px}
+.pcdots{display:flex;gap:8px;justify-content:center;margin-top:auto}
+.pcdots button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer}
+.pcdots button.on{background:#FFE15A;transform:scale(1.25)}
+.ptag{position:relative;background:#FFF7D6;color:#3B2A12;border-radius:14px 30px 30px 14px;padding:16px 22px;box-shadow:0 6px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;gap:4px;max-width:360px}
+.ptag::before{content:"";position:absolute;right:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 3px #E8D59A}
+.ptag s{opacity:.6;font:700 1.1rem var(--f-mono)}
+.ptag .now{font:800 2.2rem var(--f-display);color:#B91C1C}
+.ptag .off{display:inline-block;align-self:flex-start;background:#E11D48;color:#FFFFFF;border-radius:99px;padding:2px 12px;font:800 .95rem var(--f-display)}
+.saleitem{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
+.saleitem .ptag{transform:rotate(-2deg)}
+.saleitem .nm{font:800 1.6rem var(--f-display)}
+/* ---------- Sólidos de revolución ---------- */
+.srpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.srp{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 3px 0 var(--line);font-weight:600;font-size:.85rem;text-align:center}
+.srp svg{width:64px;height:64px}
+.srp[aria-pressed="true"]{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,var(--surface));box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 25%,transparent)}
+.srrpm{position:absolute;right:14px;top:14px;font:800 1rem var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:4px 12px;pointer-events:none}
+.lathefig{width:min(260px,70%);height:auto}
+.lopts{grid-template-columns:repeat(4,minmax(0,1fr));width:min(720px,100%)}
+@media (max-width:640px){.lopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---------- Congruencia y semejanza ---------- */
+.ratios{border-collapse:collapse;font:600 .9rem var(--f-mono);margin-top:10px;width:100%;table-layout:fixed}
+.ratios td,.ratios th{overflow-wrap:anywhere}
+.ratios{min-width:0}
+.sqlab.wide{grid-template-columns:minmax(0,1fr)}
+.sqlab.wide .sqside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+.sqlab.wide>.sqbox svg{max-width:760px}
+.ratios th,.ratios td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.ratios th{font:700 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tripair{width:min(640px,100%);height:auto}
+.tri3{grid-template-columns:repeat(3,minmax(0,1fr));width:min(600px,100%)}
+@media (max-width:560px){.tri3{grid-template-columns:1fr}}
 @media (max-width:1100px){.lab{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr)}
@@ -758,13 +823,13 @@ section.block>p.lead{margin-top:12px}
             <span style="left:48%;top:36%;--s:1.8rem;--r:6deg;--d:-4s">≠</span>
           </div>
           <div>
-            <div class="eyebrow">Secundaria · 13 temas · 18 juegos</div>
+            <div class="eyebrow">Secundaria · 16 temas · 21 juegos</div>
             <h1>Mate<span>máticas</span></h1>
             <p class="lede">Explora, resuelve paso a paso y juega. Cada respuesta correcta te da puntos de experiencia para subir de nivel.</p>
             <div class="hstats">
               <div class="hstat"><b id="hsLvl">1</b><span>Tu nivel</span></div>
               <div class="hstat"><b id="hsXp">0</b><span>XP</span></div>
-              <div class="hstat"><b>13</b><span>Temas</span></div>
+              <div class="hstat"><b>16</b><span>Temas</span></div>
             </div>
             <div class="by">powered by <b>elprofe chan</b></div>
           </div>
@@ -1742,6 +1807,244 @@ section.block>p.lead{margin-top:12px}
         </section>
       </div>
 
+      <!-- ===================== PORCENTAJES ===================== -->
+      <div class="view" id="v-porcentajes" hidden>
+        <div class="topic-head" id="pc-que"><div>
+          <div class="tag">Tema</div>
+          <h2>Porcentajes</h2>
+          <p>Porcentaje significa <b>"por cada cien"</b>. El 25% de algo son 25 partes de cada 100, o sea <span class="math">25/100 = 0.25</span> = un cuarto.</p>
+        </div></div>
+        <div class="rgrid">
+          <div class="panel">
+            <h3>¿Qué es un porcentaje?</h3>
+            <div class="hgrid" id="pcGrid" aria-label="Cuadrícula de 100 cuadritos con 25 pintados"></div>
+            <p class="pt" style="margin-top:10px">De 100 cuadritos, 25 están pintados: <b>25%</b>. El 100% es el total completo.</p>
+          </div>
+          <div class="panel">
+            <h3>Equivalencias que conviene saber</h3>
+            <ul class="dlist">
+              <li><span class="k" style="background:var(--tc)">50%</span><span>la mitad: ÷ 2 · <span class="math">1/2 = 0.5</span></span></li>
+              <li><span class="k" style="background:var(--tc)">25%</span><span>la cuarta parte: ÷ 4 · <span class="math">1/4 = 0.25</span></span></li>
+              <li><span class="k" style="background:var(--tc)">75%</span><span>tres cuartas partes · <span class="math">3/4 = 0.75</span></span></li>
+              <li><span class="k" style="background:var(--tc)">20%</span><span>la quinta parte: ÷ 5 · <span class="math">1/5 = 0.2</span></span></li>
+              <li><span class="k" style="background:var(--tc)">10%</span><span>la décima parte: ÷ 10 · <span class="math">0.1</span></span></li>
+              <li><span class="k" style="background:var(--tc)">1%</span><span>la centésima parte: ÷ 100 · <span class="math">0.01</span></span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Tres formas de calcularlo</h3>
+            <ol class="steplist">
+              <li><b>Por bloques:</b> saca el 10% (÷ 10) y el 1% (÷ 100) y júntalos. Es el método de la animación.</li>
+              <li><b>Con decimal:</b> convierte el porcentaje a decimal y multiplica: 35% de 80 = 0.35 × 80 = 28.</li>
+              <li><b>Regla de tres:</b> 80 es a 100% como x es a 35% → x = 80 × 35 ÷ 100 = 28.</li>
+            </ol>
+          </div>
+        </div>
+
+        <section class="block" id="pc-anim">
+          <h2>Mira cómo se calcula</h2>
+          <p class="lead">Escribe un porcentaje y una cantidad, y presiona Reproducir. La animación parte el total en bloques de 10% y de 1% hasta llegar al resultado.</p>
+          <div class="sqctl" style="margin-bottom:12px">
+            <div class="calcrow">
+              <label class="pcin"><span>¿Cuánto es el</span><input id="pcP" type="number" min="1" max="100" value="35" aria-label="Porcentaje"><b>%</b></label>
+              <label class="pcin"><span>de</span><input id="pcN" type="number" min="1" max="99999" value="80" aria-label="Cantidad"><b>?</b></label>
+              <button class="tbtn primary" id="pcPlay">▶ Reproducir</button>
+              <button class="tbtn" id="pcPrev" aria-label="Paso anterior">◀ Paso</button>
+              <button class="tbtn" id="pcNext" aria-label="Paso siguiente">Paso ▶</button>
+            </div>
+            <div class="chipsrow" id="pcPresets"></div>
+          </div>
+          <div class="pcscreen" id="pcScreen" aria-live="polite">
+            <div class="pcstep" id="pcStepLbl"></div>
+            <div class="pccap" id="pcCap"></div>
+            <div class="pcbar" id="pcBar"></div>
+            <div class="pczoom" id="pcZoom" hidden><div class="pczl">Un bloque de 10% partido en 10 pedacitos de 1%</div><div class="pcbar sm" id="pcBar2"></div></div>
+            <div class="pcsum" id="pcSum"></div>
+            <div class="pcdots" id="pcDots"></div>
+          </div>
+        </section>
+
+        <section class="block" id="pc-usos">
+          <h2>Tienda: descuentos y aumentos</h2>
+          <p class="lead">Elige un precio y un porcentaje. Un descuento se resta; un aumento (como el IVA del 16%) se suma.</p>
+          <div class="sqlab">
+            <div class="sqctl">
+              <div class="seg" role="group" aria-label="Tipo"><button class="tbtn" data-pct="d" aria-pressed="true">Descuento</button><button class="tbtn" data-pct="a" aria-pressed="false">Aumento</button></div>
+              <div class="param"><label for="pcPrice">Precio</label><output id="pcPriceO" class="math"></output><input type="range" id="pcPrice" min="50" max="3000" step="10" value="480"></div>
+              <div class="chipsrow" id="pcPcts"></div>
+            </div>
+            <div class="sqread" id="pcTag"></div>
+          </div>
+          <div class="sub" style="margin-top:20px">¿Qué porcentaje es?</div>
+          <div class="sqlab">
+            <div class="sqctl">
+              <div class="calcrow"><label class="pcin"><input id="pcPart" type="number" min="0" value="34" aria-label="Parte"><span>de</span><input id="pcTot" type="number" min="1" value="40" aria-label="Total"></label></div>
+              <p class="pt" style="margin:0">Ejemplo: en un examen de 40 preguntas, acertaste 34.</p>
+              <div class="hgrid sm" id="pcGrid2" aria-hidden="true"></div>
+            </div>
+            <div class="sqread" id="pcWhat"></div>
+          </div>
+        </section>
+
+        <section class="block" id="pc-juego">
+          <h2>Juego: Rebajas relámpago</h2>
+          <p class="lead">La tienda está en rebaja. Calcula descuentos y precios finales antes de que se acabe el tiempo.</p>
+          <div id="gSale"></div>
+        </section>
+
+        <section class="block" id="pc-ejercicios">
+          <h2>Ejercicios paso a paso</h2>
+          <p class="lead">Calcula porcentajes con bloques, descuentos, IVA y calificaciones. Si el resultado tiene decimales, escríbelo con punto (por ejemplo 4.5).</p>
+          <div class="exbar"><div class="prog" aria-hidden="true"><i id="pcProg"></i></div><b id="pcProgTxt"></b><button class="tbtn" id="pcNew">Generar ejercicios nuevos</button></div>
+          <div class="exlist" id="pcList"></div>
+        </section>
+      </div>
+
+      <!-- ===================== SÓLIDOS DE REVOLUCIÓN ===================== -->
+      <div class="view" id="v-solidos-revolucion" hidden>
+        <div class="topic-head" id="sr-que"><div>
+          <div class="tag">Tema</div>
+          <h2>Sólidos de revolución</h2>
+          <p>Son cuerpos que se forman al <b>girar una figura plana alrededor de una recta</b>, llamada eje de giro. Un círculo que gira muy rápido sobre su diámetro parece una esfera.</p>
+        </div></div>
+        <div class="rgrid">
+          <div class="panel">
+            <h3>¿Cómo se forman?</h3>
+            <ul class="dlist">
+              <li><span class="k" style="background:var(--tc)">Figura</span><span>Una figura plana (2D): círculo, rectángulo, triángulo…</span></li>
+              <li><span class="k" style="background:var(--tc)">Eje</span><span>La recta sobre la que gira la figura.</span></li>
+              <li><span class="k" style="background:var(--tc)">Sólido</span><span>El cuerpo (3D) que "dibuja" la figura al dar una vuelta completa.</span></li>
+            </ul>
+            <p class="pt" style="margin-top:10px">Así funciona un torno de alfarero: la arcilla gira y el perfil que le da la mano forma un jarrón.</p>
+          </div>
+          <div class="panel">
+            <h3>Los más comunes</h3>
+            <ul class="dlist">
+              <li><span class="k" style="background:#E5484D">Esfera</span><span>círculo que gira sobre su diámetro</span></li>
+              <li><span class="k" style="background:#F08C00">Cilindro</span><span>rectángulo que gira sobre un lado</span></li>
+              <li><span class="k" style="background:#12A0A0">Cono</span><span>triángulo rectángulo que gira sobre un cateto</span></li>
+              <li><span class="k" style="background:#7C3AED">Toro</span><span>círculo que gira alrededor de un eje que no lo toca</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>¿Dónde los ves?</h3>
+            <p class="pt">Balones y canicas (esferas), latas y tubos (cilindros), conos de tránsito, vasos y cubetas (troncos de cono), donas, llantas y flotadores (toros). Todos se fabrican o se pueden imaginar girando un perfil.</p>
+          </div>
+        </div>
+
+        <section class="block" id="sr-lab">
+          <h2>Torno de revolución</h2>
+          <p class="lead">Elige una figura y sube las revoluciones. Mientras más rápido gira, más se nota el sólido que forma. Con "Construir" ves cómo la figura dibuja la superficie paso a paso. Arrastra para cambiar el punto de vista.</p>
+          <div class="srpick" id="srPick" role="group" aria-label="Figura"></div>
+          <div class="lab">
+            <div class="stagebox">
+              <div class="stage" id="srStage">
+                <canvas id="srCv" tabindex="0" aria-label="Visor 3D del sólido de revolución. Arrastra para girar la vista."></canvas>
+                <div class="badge" id="srBadge"><i>2D</i><span>Figura plana</span></div>
+                <div class="srrpm" id="srRpm">0 rpm</div>
+              </div>
+              <div class="sqctl">
+                <div class="param"><label for="srSpeed">Revoluciones</label><output id="srSpeedO" class="math">0 rpm</output><input type="range" id="srSpeed" min="0" max="100" value="0"></div>
+                <div class="calcrow"><button class="tbtn primary" id="srBuild">Construir paso a paso</button><button class="tbtn" id="srMax">Máxima velocidad</button><button class="tbtn" id="srStop">Detener</button><button class="tbtn" id="srSolid" aria-pressed="false"><span class="dot"></span>Mostrar sólido</button></div>
+              </div>
+            </div>
+            <aside class="info" id="srInfo" aria-live="polite"></aside>
+          </div>
+        </section>
+
+        <section class="block" id="sr-juego">
+          <h2>Juego: ¿Qué sólido se forma?</h2>
+          <p class="lead">Observa la figura y su eje de giro. Imagina la vuelta completa y elige el sólido que se forma.</p>
+          <div id="gLathe"></div>
+        </section>
+
+        <section class="block" id="sr-ejercicios">
+          <h2>Ejercicios paso a paso</h2>
+          <p class="lead">Identifica el sólido y calcula su volumen. Usa π = 3.14 y escribe los decimales con punto.</p>
+          <div class="exbar"><div class="prog" aria-hidden="true"><i id="srProg"></i></div><b id="srProgTxt"></b><button class="tbtn" id="srNew">Generar ejercicios nuevos</button></div>
+          <div class="exlist" id="srList"></div>
+        </section>
+      </div>
+
+      <!-- ===================== CONGRUENCIA Y SEMEJANZA ===================== -->
+      <div class="view" id="v-congruencia-semejanza" hidden>
+        <div class="topic-head" id="cg-que"><div>
+          <div class="tag">Tema</div>
+          <h2>Congruencia y semejanza de triángulos</h2>
+          <p>Dos triángulos son <b>congruentes (≅)</b> si tienen la misma forma y el mismo tamaño. Son <b>semejantes (~)</b> si tienen la misma forma pero distinto tamaño: sus ángulos son iguales y sus lados son proporcionales.</p>
+        </div></div>
+        <div class="rgrid">
+          <div class="panel">
+            <h3>Congruentes ≅</h3>
+            <p class="pt">Si pones uno encima del otro, <b>coinciden exactamente</b>. Puedes moverlos, girarlos o voltearlos, pero no cambiar su tamaño.</p>
+            <ul class="dlist"><li><span class="k" style="background:var(--tc)">Lados</span><span>iguales</span></li><li><span class="k" style="background:var(--tc)">Ángulos</span><span>iguales</span></li></ul>
+          </div>
+          <div class="panel">
+            <h3>Semejantes ~</h3>
+            <p class="pt">Uno es una <b>ampliación o reducción</b> del otro, como una foto y su copia más grande.</p>
+            <ul class="dlist"><li><span class="k" style="background:#7C3AED">Lados</span><span>proporcionales: todos se multiplican por el mismo número, la <b>razón de semejanza</b> k</span></li><li><span class="k" style="background:#7C3AED">Ángulos</span><span>iguales</span></li></ul>
+          </div>
+          <div class="panel">
+            <h3>Importante</h3>
+            <p class="pt">Todos los triángulos congruentes también son semejantes (con razón k = 1), pero no todos los semejantes son congruentes.</p>
+            <p class="pt">Los lados que se comparan son los <b>correspondientes</b>: los que están frente a ángulos iguales.</p>
+          </div>
+        </div>
+
+        <section class="block" id="cg-lab">
+          <h2>Superpón los triángulos</h2>
+          <p class="lead">El triángulo de la derecha está girado, volteado y quizá cambiado de tamaño. Presiona "Superponer" para moverlo encima del primero y ver si coinciden.</p>
+          <div class="sqlab wide">
+            <div class="sqbox"><svg id="cgSvg" class="gsvg" viewBox="0 0 640 330" role="img" aria-label="Dos triángulos"></svg></div>
+            <div class="sqside">
+              <div class="sqctl">
+                <div class="param"><label for="cgK">Tamaño del segundo (razón k)</label><output id="cgKo" class="math"></output><input type="range" id="cgK" min="0.5" max="2" step="0.25" value="1.5"></div>
+                <div class="calcrow"><button class="tbtn primary" id="cgGo">Superponer</button><button class="tbtn" id="cgNew">Nueva posición</button></div>
+              </div>
+              <div class="sqread" id="cgRead" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="cg-criterios">
+          <h2>Criterios</h2>
+          <p class="lead">No hace falta medir todo: basta con comprobar algunas partes. Elige un criterio para verlo marcado en los triángulos. Las marcas iguales señalan partes iguales.</p>
+          <div class="seg" role="group" aria-label="Criterio" id="cgCrit" style="flex-wrap:wrap;margin-bottom:12px"></div>
+          <div class="sqlab wide">
+            <div class="sqbox"><svg id="cgCritSvg" class="gsvg" viewBox="0 0 640 300" role="img" aria-label="Dos triángulos con partes marcadas"></svg></div>
+            <div class="sqside"><div class="sqread" id="cgCritRead"></div></div>
+          </div>
+        </section>
+
+        <section class="block" id="cg-sombras">
+          <h2>Medir un árbol con su sombra</h2>
+          <p class="lead">A la misma hora, los rayos del sol llegan inclinados igual a todo. Por eso la persona y su sombra forman un triángulo semejante al del árbol y su sombra. Así se mide algo muy alto sin subirse.</p>
+          <div class="sqlab wide">
+            <div class="sqbox"><svg id="cgShSvg" class="gsvg" viewBox="0 0 640 300" role="img" aria-label="Persona, árbol y sus sombras"></svg></div>
+            <div class="sqside">
+              <div class="sqctl">
+                <div class="param"><label for="cgS1">Sombra de la persona (mide 1.6 m)</label><output id="cgS1o" class="math"></output><input type="range" id="cgS1" min="1" max="4" step="0.2" value="2"></div>
+                <div class="param"><label for="cgS2">Sombra del árbol</label><output id="cgS2o" class="math"></output><input type="range" id="cgS2" min="4" max="24" step="1" value="15"></div>
+              </div>
+              <div class="sqread" id="cgShRead"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="cg-juego">
+          <h2>Juego: ¿Congruentes, semejantes o ninguno?</h2>
+          <p class="lead">Compara las medidas de los dos triángulos y decide. Tienes 60 segundos.</p>
+          <div id="gTri"></div>
+        </section>
+
+        <section class="block" id="cg-ejercicios">
+          <h2>Ejercicios paso a paso</h2>
+          <p class="lead">Encuentra la razón de semejanza, lados faltantes y alturas. Si hay decimales, escríbelos con punto.</p>
+          <div class="exbar"><div class="prog" aria-hidden="true"><i id="cgProg"></i></div><b id="cgProgTxt"></b><button class="tbtn" id="cgNewEx">Generar ejercicios nuevos</button></div>
+          <div class="exlist" id="cgList"></div>
+        </section>
+      </div>
+
       <footer><span id="footTxt">Portal de Matemáticas · Tema 01: Cuerpos geométricos</span><span>powered by elprofe chan</span></footer>
     </div>
   </main>
@@ -2412,7 +2715,7 @@ function sxCheck(i,j,val,shown,btn){
   if(li.classList.contains('done'))return;
   let good;
   if(s.t==='c')good=val===s.a;
-  else{const v=parseSigned(val);if(isNaN(v)){fb.className='fb';fb.textContent='Escribe un número para comprobar. Para un negativo usa el signo −.';return}good=Math.abs(v-s.a)<1e-9;
+  else{const v=parseSigned(val);if(isNaN(v)){fb.className='fb';fb.textContent='Escribe un número para comprobar. Para un negativo usa el signo −.';return}good=Math.abs(v-s.a)<(s.tol||1e-9);
     if(!good){e.tries++;li.querySelector('input').classList.add('badv');fb.className='fb';
       fb.innerHTML=`<span style="color:var(--bad)">✗ ${sg(v)} no es correcto.</span> ${e.tries>=2?'Pista: '+s.h:(Math.abs(v)===Math.abs(s.a)?'El número está bien, pero revisa el signo.':'Revisa tu operación e inténtalo otra vez.')}`;
       if(e.tries>=3)li.querySelector('.sb').hidden=false;return}}
@@ -2520,7 +2823,7 @@ function StepSet(o){
     let good=false,msg='';
     if(s.t==='c')good=val===s.a;
     else if(s.t==='n'){const v=parseSigned(val);if(isNaN(v)){fb.className='fb';fb.textContent='Escribe un número para comprobar.';return}
-      good=Math.abs(v-s.a)<1e-9;if(!good&&Math.abs(v)===Math.abs(s.a))msg='El número está bien, pero revisa el signo.'}
+      good=Math.abs(v-s.a)<(s.tol||1e-9);if(!good&&Math.abs(v)===Math.abs(s.a))msg='El número está bien, pero revisa el signo.'}
     else{const f=parseFrac(val);if(!f){fb.className='fb';fb.textContent='Escribe la fracción así: 5/6 (o un número entero).';return}
       const eq=f[0]*s.a[1]===s.a[0]*f[1];
       if(eq&&s.simp&&gcd(f[0],f[1])!==1){fb.className='fb';fb.innerHTML='<b style="color:var(--vertex)">El valor es correcto, pero falta simplificar.</b> Divide numerador y denominador entre su MCD.';return}
@@ -3786,6 +4089,417 @@ StepSet({key:'pyx',list:'#pyList',prog:'#pyProg',progTxt:'#pyProgTxt',btn:'#pyNe
     else{b.classList.add('wrong');snd('bad');streak=0;combo=1;g.x('Combo x1');fb.textContent=why;g.later(next,2400)}}
 })();
 
+/* =========================================================
+   PORCENTAJES
+   ========================================================= */
+const f2=v=>fmt(+(+v).toFixed(2),2);
+const r2=v=>+(+v).toFixed(2);
+$('#pcGrid').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<25?'on':''}"></i>`).join('');
+$('#pcBar').insertAdjacentHTML('afterend','<div class="pctot" id="pcTotRow"></div>');
+const PC={p:35,N:80,T:3,u:5,steps:[],i:0,timer:0,playing:false,done:new Set()};
+function pcBuild(){let p=Math.round(+$('#pcP').value||0),N=+$('#pcN').value||0;p=Math.max(1,Math.min(100,p));if(!(N>0))N=80;$('#pcP').value=p;$('#pcN').value=N;
+  const T=Math.floor(p/10),u=p%10,ten=N/10,one=N/100,res=N*p/100;Object.assign(PC,{p,N,T,u});
+  $('#pcBar').innerHTML=Array.from({length:10},(_,i)=>`<div class="blk" style="--d:${(i*.07).toFixed(2)}s"><small>10%</small><b>${f2(ten)}</b></div>`).join('');
+  $('#pcBar2').className='pcbar sm full split';$('#pcBar2').innerHTML=Array.from({length:10},(_,i)=>`<div class="blk" style="--d:${(i*.09).toFixed(2)}s"><small>1%</small><b>${f2(one)}</b></div>`).join('');
+  $('#pcTotRow').innerHTML=`<span>0%</span><span>100% = ${f2(N)}</span>`;
+  const S=[{l:'El problema',c:`¿Cuánto es el <span class="hl">${p}%</span> de <span class="hl">${f2(N)}</span>?`,st:0},
+    {l:'Paso 1 · El total',c:`Toda la cantidad, ${f2(N)}, es el <span class="hl">100%</span>.`,st:1},
+    {l:'Paso 2 · Divide entre 10',c:`Partimos el total en 10 bloques iguales. Cada bloque es el 10%: ${f2(N)} ÷ 10 = <span class="hl">${f2(ten)}</span>`,st:2}];
+  let n=3;
+  if(T>0)S.push({l:`Paso ${n++} · Toma ${T} bloque${T>1?'s':''} de 10%`,c:`${T*10}% son ${T} bloque${T>1?'s':''}: ${T} × ${f2(ten)} = <span class="hl">${f2(T*ten)}</span>`,st:2,tens:1});
+  if(u>0)S.push({l:`Paso ${n++} · Faltan ${u}%`,c:`Partimos otro bloque de 10% en 10 pedacitos de 1%: ${f2(N)} ÷ 100 = ${f2(one)}. Tomamos ${u}: ${u} × ${f2(one)} = <span class="hl">${f2(u*one)}</span>${u===5?`<br><small style="font:600 1rem var(--f-body)">Truco: 5% es la mitad de 10% → ${f2(ten)} ÷ 2 = ${f2(ten/2)}</small>`:''}`,st:2,tens:1,zoom:1});
+  if(T>0&&u>0)S.push({l:`Paso ${n++} · Suma`,c:'Juntamos los dos pedazos:',st:2,tens:1,zoom:1,sum:`${T*10}% + ${u}% = ${f2(T*ten)} + ${f2(u*one)} = ${f2(res)}`});
+  S.push({l:'Resultado',c:`El ${p}% de ${f2(N)} es <span class="hl">${f2(res)}</span>`,st:2,tens:1,zoom:u>0?1:0,fin:1,sum:`${f2(res)}<small>Comprueba con decimal: ${f2(p/100)} × ${f2(N)} = ${f2(res)}</small>`});
+  PC.steps=S;$('#pcDots').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-label="Ir al paso ${i+1}"></button>`).join('');pcShow(0)}
+function pcShow(i){PC.i=i;const s=PC.steps[i],bar=$('#pcBar');
+  $('#pcStepLbl').textContent=`${s.l} · ${i+1} de ${PC.steps.length}`;$('#pcCap').innerHTML=s.c;
+  bar.classList.toggle('full',s.st>=1);bar.classList.toggle('split',s.st>=2);
+  [...bar.children].forEach((b,k)=>{b.classList.toggle('on',!!s.tens&&k<PC.T);b.classList.toggle('pick',!!s.zoom&&k===PC.T)});
+  const z=$('#pcZoom');if(z.hidden===!!s.zoom){z.hidden=!s.zoom;if(s.zoom){z.style.animation='none';void z.offsetWidth;z.style.animation=''}}
+  [...$('#pcBar2').children].forEach((b,k)=>b.classList.toggle('on2',!!s.zoom&&k<PC.u));
+  $('#pcSum').innerHTML=s.sum||'';$('#pcDots').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  $('#pcPrev').disabled=i===0;$('#pcNext').disabled=i===PC.steps.length-1;
+  if(s.fin){burstAt($('#pcSum'),40);snd('lvl');const key=PC.p+'|'+PC.N;if(!PC.done.has(key)){PC.done.add(key);xp(3,null,true)}}else if(i)snd('pop')}
+function pcPause(){clearTimeout(PC.timer);PC.playing=false;$('#pcPlay').textContent='▶ Reproducir'}
+function pcTick(){PC.timer=setTimeout(()=>{if(!PC.playing)return;if(PC.i<PC.steps.length-1){pcShow(PC.i+1);pcTick()}else pcPause()},REDUCE?2200:3000)}
+$('#pcPlay').addEventListener('click',()=>{if(PC.playing){pcPause();return}if(PC.i>=PC.steps.length-1)pcShow(0);PC.playing=true;$('#pcPlay').textContent='⏸ Pausa';pcTick()});
+$('#pcPrev').addEventListener('click',()=>{pcPause();if(PC.i>0)pcShow(PC.i-1)});
+$('#pcNext').addEventListener('click',()=>{pcPause();if(PC.i<PC.steps.length-1)pcShow(PC.i+1)});
+$('#pcDots').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){pcPause();pcShow(+b.dataset.i)}});
+['#pcP','#pcN'].forEach(id=>$(id).addEventListener('change',()=>{pcPause();pcBuild()}));
+$('#pcPresets').innerHTML=[[35,80],[15,60],[25,200],[8,50],[70,340],[12,250],[5,90],[100,45]].map(([p,n])=>`<button class="chip2" data-p="${p}" data-n="${n}">${p}% de ${n}</button>`).join('');
+$('#pcPresets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;$('#pcP').value=b.dataset.p;$('#pcN').value=b.dataset.n;pcPause();pcBuild();PC.playing=true;$('#pcPlay').textContent='⏸ Pausa';pcTick()});
+pcBuild();
+
+/* Tienda */
+let pcMode='d',pcPct=25;
+$('#pcPcts').innerHTML=[5,10,15,16,20,25,30,40,50,75].map(v=>`<button class="chip2" data-v="${v}" aria-pressed="${v===pcPct}">${v}%</button>`).join('');
+function pcStore(){const P=+$('#pcPrice').value,amt=P*pcPct/100,fin=pcMode==='d'?P-amt:P+amt,mul=pcMode==='d'?1-pcPct/100:1+pcPct/100;$('#pcPriceO').textContent='$'+f2(P);
+  $('#pcPcts').querySelectorAll('.chip2').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===pcPct));
+  $('#pcTag').innerHTML=`<div class="ptag"><span class="off">${pcMode==='d'?'−':'+'}${pcPct}%${pcMode==='a'&&pcPct===16?' IVA':''}</span>${pcMode==='d'?`<s>$${f2(P)}</s>`:`<span style="font:700 1.1rem var(--f-mono)">$${f2(P)}</span>`}<span class="now">$${f2(fin)}</span></div>
+    <div class="stp" style="margin-top:14px"><span class="k">Paso 1</span><span>${M(`${pcPct}% de ${f2(P)} = ${f2(P)} × ${pcPct} ÷ 100 = ${f2(amt)}`)}</span>
+    <span class="k">Paso 2</span><span>${M(`${f2(P)} ${pcMode==='d'?'−':'+'} ${f2(amt)} = ${f2(fin)}`)}</span>
+    <span class="k">Atajo</span><span>${M(`${f2(P)} × ${f2(mul)} = ${f2(fin)}`)} ${pcMode==='d'?`(pagas el ${100-pcPct}%)`:`(pagas el ${100+pcPct}%)`}</span></div>`}
+$('#pcPcts').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){pcPct=+b.dataset.v;pcStore()}});
+document.querySelectorAll('[data-pct]').forEach(b=>b.addEventListener('click',()=>{pcMode=b.dataset.pct;document.querySelectorAll('[data-pct]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(pcMode==='a')pcPct=16;pcStore()}));
+$('#pcPrice').addEventListener('input',pcStore);pcStore();
+
+/* ¿Qué porcentaje es? */
+$('#pcGrid2').innerHTML=Array.from({length:100},()=>'<i></i>').join('');
+function pcWhat(){const a=Math.max(0,+$('#pcPart').value||0),t=Math.max(1,+$('#pcTot').value||1),p=a/t*100;
+  [...$('#pcGrid2').children].forEach((c,i)=>c.classList.toggle('on',i<Math.round(Math.min(100,p))));
+  $('#pcWhat').innerHTML=`<div class="big" style="font-size:clamp(1.8rem,4vw,2.6rem)">${f2(p)}%</div>
+    <div class="stp"><span class="k">Planteo</span><span>${M(`${t} → 100%`)} y ${M(`${a} → x`)}</span>
+    <span class="k">Regla de tres</span><span>${M(`x = ${a} × 100 ÷ ${t} = ${f2(p)}%`)}</span>
+    <span class="k">Otra forma</span><span>${M(`${a} ÷ ${t} = ${f2(a/t)}`)} y ${M(`${f2(a/t)} × 100 = ${f2(p)}%`)}</span></div>
+    ${p>100?'<p class="pt" style="margin-top:8px">Es más de 100%: la parte es mayor que el total.</p>':''}`}
+['#pcPart','#pcTot'].forEach(id=>$(id).addEventListener('input',pcWhat));pcWhat();
+
+/* Ejercicios */
+function pcE1(p,N){const T=Math.floor(p/10),u=p%10,ten=N/10,one=N/100,res=r2(N*p/100),st=[
+    {t:'n',a:r2(ten),p:`Primero el 10%: ${f2(N)} ÷ 10 = ?`,h:'Dividir entre 10 es recorrer el punto decimal un lugar a la izquierda.',ok:`10% = ${f2(ten)}`}];
+  if(T>1)st.push({t:'n',a:r2(T*ten),p:`${T*10}% son ${T} bloques de 10%: ${T} × ${f2(ten)} = ?`,h:`Multiplica ${T} × ${f2(ten)}.`,ok:`${T*10}% = ${f2(T*ten)}`});
+  if(u>0)st.push({t:'n',a:r2(u*one),p:u===5?`Ahora el 5%: es la mitad de 10% → ${f2(ten)} ÷ 2 = ?`:`Ahora el ${u}%: el 1% es ${f2(N)} ÷ 100 = ${f2(one)}, así que ${u} × ${f2(one)} = ?`,h:u===5?`La mitad de ${f2(ten)}.`:`Multiplica ${u} × ${f2(one)}.`,ok:`${u}% = ${f2(u*one)}`});
+  if(T>0&&u>0)st.push({t:'n',a:res,p:`Suma los pedazos: ${f2(T*ten)} + ${f2(u*one)} = ?`,h:'Suma los dos resultados.',ok:`${p}% de ${f2(N)} = ${f2(res)}`});
+  return{tag:'Método de bloques',title:`¿Cuánto es el ${p}% de ${f2(N)}?`,steps:st,done:`El ${p}% de ${f2(N)} es <b>${f2(res)}</b>. Comprueba: ${f2(p/100)} × ${f2(N)} = ${f2(res)}`}}
+function pcE2(N,p,item){const amt=r2(N*p/100),fin=r2(N-amt);return{tag:'Descuento',title:`${item} cuesta $${f2(N)} y tiene ${p}% de descuento. ¿Cuánto pagas?`,steps:[
+    {t:'n',a:amt,p:`Calcula el descuento: ${p}% de ${f2(N)} = ?`,h:`${f2(N)} × ${p} ÷ 100.`,ok:`Te descuentan $${f2(amt)}.`},
+    {t:'n',a:fin,p:`Réstalo al precio: ${f2(N)} − ${f2(amt)} = ?`,h:'Precio menos descuento.',ok:`Pagas $${f2(fin)}.`}],
+    done:`Pagas <b>$${f2(fin)}</b>. Atajo: pagas el ${100-p}%, ${f2(N)} × ${f2(1-p/100)} = ${f2(fin)}.`}}
+function pcE3(N){const t=r2(N/10),f=r2(N/20),o=r2(N/100),iva=r2(N*.16);return{tag:'IVA del 16%',title:`Un producto cuesta $${f2(N)} más IVA (16%). ¿Cuánto se paga en total?`,steps:[
+    {t:'n',a:t,p:`El 16% se arma con 10% + 5% + 1%. Primero el 10%: ${f2(N)} ÷ 10 = ?`,h:'Divide entre 10.',ok:`10% = ${f2(t)}`},
+    {t:'n',a:f,p:`El 5% es la mitad del 10%: ${f2(t)} ÷ 2 = ?`,h:`La mitad de ${f2(t)}.`,ok:`5% = ${f2(f)}`},
+    {t:'n',a:o,p:`El 1%: ${f2(N)} ÷ 100 = ?`,h:'Divide entre 100.',ok:`1% = ${f2(o)}`},
+    {t:'n',a:iva,p:`IVA = ${f2(t)} + ${f2(f)} + ${f2(o)} = ?`,h:'Suma los tres pedazos.',ok:`IVA = $${f2(iva)}`},
+    {t:'n',a:r2(N+iva),p:`Total: ${f2(N)} + ${f2(iva)} = ?`,h:'Precio más IVA.',ok:`Total: $${f2(N+iva)}`}],
+    done:`Total con IVA: <b>$${f2(N+iva)}</b>. Atajo: ${f2(N)} × 1.16 = ${f2(N*1.16)}.`}}
+function pcE4(a,t){const d=r2(a/t),p=r2(a/t*100);return{tag:'¿Qué porcentaje es?',title:`En un examen de ${t} preguntas acertaste ${a}. ¿Qué porcentaje es?`,steps:[
+    {t:'n',a:d,p:`Divide la parte entre el total: ${a} ÷ ${t} = ?`,h:'Usa punto decimal: el resultado es menor que 1.',ok:`${a} ÷ ${t} = ${f2(d)}`},
+    {t:'n',a:p,p:`Multiplica por 100 para pasarlo a porcentaje: ${f2(d)} × 100 = ?`,h:'Multiplicar por 100 recorre el punto dos lugares a la derecha.',ok:`${p}%`}],
+    done:`${a} de ${t} es el <b>${f2(p)}%</b>. Con regla de tres: ${a} × 100 ÷ ${t} = ${f2(p)}.`}}
+function pcE5(a,b){const r=r2(a*b/100);return{tag:'Truco del intercambio',title:`Calcula el ${a}% de ${b} con un truco`,steps:[
+    {t:'c',o:shuffle([`${b}% de ${a}`,`${a}% de ${b}`,`${a+b}% de 100`]),a:`${b}% de ${a}`,p:`El ${a}% de ${b} da lo mismo que… (se pueden intercambiar los números)`,h:`${a}% de ${b} = ${a} × ${b} ÷ 100, y el orden de la multiplicación no importa.`,ok:`${a}% de ${b} = ${b}% de ${a}, que es más fácil.`},
+    {t:'n',a:r,p:`Calcula el ${b}% de ${a}:`,h:b===50?`El 50% es la mitad de ${a}.`:b===25?`El 25% es la cuarta parte de ${a}.`:`${a} × ${b} ÷ 100.`,ok:`= ${f2(r)}`}],
+    done:`${a}% de ${b} = ${b}% de ${a} = <b>${f2(r)}</b>`}}
+StepSet({key:'pcx',list:'#pcList',prog:'#pcProg',progTxt:'#pcProgTxt',btn:'#pcNew',
+  def:()=>[pcE1(35,80),pcE2(480,25,'Una mochila'),pcE3(250),pcE4(34,40),pcE5(8,50)],
+  gen:()=>{let p;do{p=rnd(11,95)}while(p%10===0);const t=pick([20,25,40,50]);
+    return[pcE1(p,pick([40,60,80,120,200,250,300])),pcE2(20*rnd(5,60),pick([10,15,20,25,30,40]),pick(['Unos tenis','Una sudadera','Unos audífonos','Una patineta'])),pcE3(pick([50,100,150,200,250,300,350,400,500])),pcE4(rnd(Math.ceil(t/2),t),t),pcE5(pick([4,8,12,16,18,24]),pick([25,50]))]}});
+
+/* Juego: Rebajas relámpago */
+(function(){
+  const ITEMS=['Tenis','Mochila','Audífonos','Playera','Gorra','Patineta','Balón','Sudadera','Reloj','Bocina','Lentes de sol','Videojuego'];let q,combo,streak;
+  const g=Shell($('#gSale'),{key:'sale',title:'Rebajas relámpago',how:'La tienda está en rebaja. Calcula cuánto te descuentan, cuánto pagas o qué porcentaje te rebajaron. Tienes 60 segundos y cada 3 aciertos seguidos sube tu combo.',start});
+  function make(){const p=pick([5,10,15,20,25,30,40,50,75]),N=20*rnd(2,60),amt=N*p/100,fin=N-amt,t=rnd(0,2),item=pick(ITEMS);let txt,ans,o,unit='$';
+    if(t===0){txt='¿Cuánto te descuentan?';ans=amt;o=[amt,fin,amt*2,amt+N/10,p]}
+    else if(t===1){txt='¿Cuánto pagas?';ans=fin;o=[fin,amt,N-p,fin-N/10,fin+N/20]}
+    else{txt=`Pagaste $${fin}. ¿Qué porcentaje te descontaron?`;ans=p;unit='%';o=[p,100-p,p+5,p+10,Math.max(5,p-5)]}
+    o=[...new Set(o.filter(v=>v>0&&Number.isInteger(v)))];let k=1;while(o.length<4){if(!o.includes(ans+k*(unit==='%'?5:10)))o.push(ans+k*(unit==='%'?5:10));k++}
+    if(!o.slice(0,4).includes(ans))o.unshift(ans);
+    return{p,N,t,item,txt,ans,unit,opts:shuffle([ans,...o.filter(v=>v!==ans).slice(0,3)])}}
+  function start(){combo=1;streak=0;countdown(g,60,()=>g.end());next()}
+  const show=(v,u)=>u==='%'?v+'%':'$'+f2(v);
+  function next(){if(!g.running)return;q=make();delete g.stage.dataset.lock;g.x('Combo x'+combo);
+    g.stage.innerHTML=`<div class="saleitem popin"><span class="nm">${q.item}</span><div class="ptag"><span class="off">${q.t===2?'−?%':'−'+q.p+'%'}</span><span class="now" style="color:#3B2A12">$${f2(q.N)}</span></div></div>
+      <div class="gq" style="font-size:clamp(1.2rem,3.6vw,1.7rem)">${q.txt}</div><div class="gopts">${q.opts.map(v=>`<button class="gopt" data-v="${v}">${show(v,q.unit)}</button>`).join('')}</div><div class="gfb"></div>`;
+    g.stage.querySelectorAll('.gopt').forEach(b=>b.onclick=()=>answer(b))}
+  function answer(b){if(!g.running||g.stage.dataset.lock)return;g.stage.dataset.lock=1;const v=+b.dataset.v,fb=g.stage.querySelector('.gfb'),amt=q.N*q.p/100;
+    const why=q.t===2?`Te descontaron $${f2(amt)} de $${f2(q.N)}: ${f2(amt)} × 100 ÷ ${f2(q.N)} = ${q.p}%.`:`${q.p}% de $${f2(q.N)} = $${f2(amt)}${q.t===1?`; pagas ${f2(q.N)} − ${f2(amt)} = $${f2(q.N-amt)}`:''}.`;
+    g.stage.querySelectorAll('.gopt').forEach(x=>{if(+x.dataset.v===q.ans)x.classList.add('right')});
+    if(v===q.ans){snd('ok');streak++;if(streak%3===0){combo=Math.min(5,combo+1);g.float('¡Combo x'+combo+'!',g.stage.querySelector('.saleitem'),'#7CF0FF')}g.add(10*combo,b);fb.textContent=why;g.later(next,1100)}
+    else{b.classList.add('wrong');snd('bad');streak=0;combo=1;g.x('Combo x1');fb.textContent=why;g.later(next,2600)}}
+})();
+
+/* =========================================================
+   SÓLIDOS DE REVOLUCIÓN
+   ========================================================= */
+const circPts=(cx,cy,r,a0,a1,n)=>Array.from({length:n+1},(_,i)=>{const t=a0+(a1-a0)*i/n;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]});
+const SRS=[
+  {id:'esfera',name:'Esfera',fig:'Círculo',axis:'su diámetro',col:'#E5484D',flat:circPts(0,0,1.6,0,2*PI,72),prof:circPts(0,0,1.6,-PI/2,PI/2,48),
+    v:'V = (4 ÷ 3) · π · r³',ar:'A = 4 · π · r²',ex:'balón, canica, burbuja, planeta',d:'Un círculo que gira sobre su diámetro. En realidad basta medio círculo: cada mitad dibuja la misma esfera.'},
+  {id:'cilindro',name:'Cilindro',fig:'Rectángulo',axis:'uno de sus lados',col:'#F08C00',flat:[[0,-1.4],[1.3,-1.4],[1.3,1.4],[0,1.4]],prof:[[0,-1.4],[1.3,-1.4],[1.3,1.4],[0,1.4]],
+    v:'V = π · r² · h',ar:'A = 2πr² + 2πr·h',ex:'lata, vaso, tubo, pila',d:'Un rectángulo que gira sobre uno de sus lados. El otro lado vertical dibuja la superficie curva y los horizontales, las dos tapas circulares.'},
+  {id:'cono',name:'Cono',fig:'Triángulo rectángulo',axis:'uno de sus catetos',col:'#12A0A0',flat:[[0,-1.4],[1.5,-1.4],[0,1.7]],prof:[[0,-1.4],[1.5,-1.4],[0,1.7]],
+    v:'V = (π · r² · h) ÷ 3',ar:'A = πr² + πr·g',ex:'cono de tránsito, cucurucho, embudo',d:'Un triángulo rectángulo que gira sobre un cateto. La hipotenusa dibuja la superficie curva (su largo es la generatriz g).'},
+  {id:'tronco',name:'Tronco de cono',fig:'Trapecio rectángulo',axis:'su lado recto',col:'#2F6BFF',flat:[[0,-1.3],[1.6,-1.3],[0.85,1.3],[0,1.3]],prof:[[0,-1.3],[1.6,-1.3],[0.85,1.3],[0,1.3]],
+    v:'V = π · h · (R² + r² + R·r) ÷ 3',ar:'Dos círculos de radios R y r',ex:'vaso, cubeta, maceta, pantalla de lámpara',d:'Un trapecio rectángulo que gira sobre su lado perpendicular a las bases. Es como un cono al que le cortaron la punta.'},
+  {id:'toro',name:'Toro (dona)',fig:'Círculo separado del eje',axis:'una recta que no lo toca',col:'#7C3AED',flat:circPts(1.45,0,.62,0,2*PI,64),prof:circPts(1.45,0,.62,0,2*PI,48),
+    v:'V = 2 · π² · R · r²',ar:'A = 4 · π² · R · r',ex:'dona, llanta, flotador, anillo',d:'Un círculo que gira alrededor de un eje que no lo toca. El centro del círculo da vueltas a una distancia R del eje y el círculo tiene radio r.'},
+  {id:'tubo',name:'Cilindro hueco',fig:'Rectángulo separado del eje',axis:'una recta paralela a un lado',col:'#16A34A',flat:[[.75,-1.3],[1.5,-1.3],[1.5,1.3],[.75,1.3]],prof:[[.75,-1.3],[1.5,-1.3],[1.5,1.3],[.75,1.3],[.75,-1.3]],
+    v:'V = π · h · (R² − r²)',ar:'Cilindro grande menos cilindro chico',ex:'tubo, rollo de papel, popote grueso',d:'Un rectángulo separado del eje. Al girar deja un hueco en medio: es un cilindro grande al que le quitan uno más chico.'}];
+const SRX={doblecono:{name:'Doble cono',prof:[[0,-1.6],[1.2,0],[0,1.6]],col:'#DB2777'}};
+const srName=id=>(SRS.find(s=>s.id===id)||SRX[id]).name;
+function srFigSVG(pts,col,opt={}){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),mnx=Math.min(0,...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys),
+  W=100,s=72/Math.max(mxx-mnx,mxy-mny),ox=W/2-(mnx+mxx)/2*s,oy=W/2+(mny+mxy)/2*s,P=p=>`${(ox+p[0]*s).toFixed(1)},${(oy-p[1]*s).toFixed(1)}`;
+  return`<svg viewBox="0 0 ${W} ${W}" aria-hidden="true" class="${opt.cls||''}"><line x1="${ox}" y1="4" x2="${ox}" y2="96" stroke="#E5484D" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <polygon points="${pts.map(P).join(' ')}" fill="${col}" fill-opacity=".75" stroke="#1B1240" stroke-width="1.6" stroke-linejoin="round"/>
+    ${opt.arrow?`<path d="M${ox-12} 11 a12 4 0 1 0 24 0" fill="none" stroke="#FFE15A" stroke-width="2"/><path d="M${ox+12} 11l-4-3m4 3l-4 3" stroke="#FFE15A" stroke-width="2" fill="none"/>`:''}</svg>`}
+$('#srPick').innerHTML=SRS.map((s,i)=>`<button class="srp" data-i="${i}" aria-pressed="${i===0}">${srFigSVG(s.flat,s.col)}<span>${s.fig}</span></button>`).join('');
+
+let srOk=ok,srR,srScene,srCam,srSpin,srFlat,srEdge,srGhosts=[],srSolid,srSeg=96,srCur=SRS[0],srSpeed=0,srAng=0,srBuildT=-1,srShow=false,srSolidOp=0,srLast=performance.now();
+const srView={th:.55,ph:1.2,R:8.2};const SRK=40;
+if(srOk){try{
+  srR=new THREE.WebGLRenderer({canvas:$('#srCv'),antialias:true,alpha:true});srR.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  srScene=new THREE.Scene();srCam=new THREE.PerspectiveCamera(40,1,.1,100);
+  srScene.add(new THREE.HemisphereLight(0xffffff,0x8892a6,.9));const L=new THREE.DirectionalLight(0xffffff,.75);L.position.set(5,8,6);srScene.add(L);const L2=new THREE.DirectionalLight(0xffffff,.3);L2.position.set(-5,2,-4);srScene.add(L2);
+  const ax=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-2.6,0),new THREE.Vector3(0,2.6,0)]);const axl=new THREE.Line(ax,new THREE.LineDashedMaterial({color:0xE5484D,dashSize:.18,gapSize:.12}));axl.computeLineDistances();srScene.add(axl);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(.08,.22,16),new THREE.MeshBasicMaterial({color:0xE5484D}));cone.position.y=2.7;srScene.add(cone);
+  const grid=new THREE.GridHelper(8,16,0x9aa3b8,0xd0d6e2);grid.position.y=-2.2;grid.material.transparent=true;grid.material.opacity=.5;srScene.add(grid);
+  srSpin=new THREE.Group();srScene.add(srSpin);
+  new ResizeObserver(srResize).observe($('#srStage'));
+}catch(e){srOk=false}}
+if(!srOk)$('#srStage').insertAdjacentHTML('beforeend','<div class="fallback">Tu navegador no pudo iniciar el visor 3D (WebGL). Prueba con Chrome o Edge actualizados.</div>');
+function srResize(){const st=$('#srStage'),w=st.clientWidth,h=st.clientHeight;if(!w||!h||!srR)return;srR.setSize(w,h,false);srCam.aspect=w/h;srCam.updateProjectionMatrix()}
+function srSet(i){srCur=SRS[i];document.querySelectorAll('#srPick .srp').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));srBuildT=-1;srShow=false;$('#srSolid').setAttribute('aria-pressed','false');
+  const s=srCur;$('#srInfo').style.setProperty('--c',s.col);
+  $('#srInfo').innerHTML=`<div class="top">${srFigSVG(s.flat,s.col)}<div><h3>${s.name}</h3><span class="chip">Figura: ${s.fig.toLowerCase()}</span></div></div>
+    <p>${s.d}</p><div class="res"><div><div class="t">Figura que gira</div><div class="f">${s.fig}</div></div><div><div class="t">Eje de giro</div><div class="f">${s.axis}</div></div>
+    <div><div class="t">Volumen</div><div class="r" style="font-size:.95rem">${s.v}</div></div><div><div class="t">Área</div><div class="f">${s.ar}</div></div></div>
+    <div class="ej"><b>En la vida diaria:</b> ${s.ex}.</div>`;
+  if(!srOk)return;
+  srSpin.children.slice().forEach(c=>{srSpin.remove(c)});srGhosts.forEach(g=>srScene.remove(g));srGhosts=[];if(srSolid){srScene.remove(srSolid);srSolid.geometry.dispose()}
+  if(srFlat){srFlat.geometry.dispose()}
+  const sh=new THREE.Shape(s.flat.map(p=>new THREE.Vector2(p[0],p[1])));const fg=new THREE.ShapeGeometry(sh);
+  srFlat=new THREE.Mesh(fg,new THREE.MeshStandardMaterial({color:s.col,side:THREE.DoubleSide,roughness:.5}));
+  srEdge=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(s.flat.map(p=>new THREE.Vector3(p[0],p[1],0))),new THREE.LineBasicMaterial({color:0x1B1240}));
+  srSpin.add(srFlat,srEdge);
+  for(let k=0;k<SRK;k++){const m=new THREE.Mesh(fg,new THREE.MeshBasicMaterial({color:s.col,side:THREE.DoubleSide,transparent:true,opacity:0,depthWrite:false}));m.visible=false;srScene.add(m);srGhosts.push(m)}
+  const lg=new THREE.LatheGeometry(s.prof.map(p=>new THREE.Vector2(Math.max(0,p[0]),p[1])),srSeg,PI/2,2*PI);
+  srSolid=new THREE.Mesh(lg,new THREE.MeshStandardMaterial({color:s.col,roughness:.42,side:THREE.DoubleSide,transparent:true,opacity:0,depthWrite:false}));srSolid.userData.per=(s.prof.length-1)*6;srScene.add(srSolid);srSolidOp=0}
+$('#srPick').addEventListener('click',e=>{const b=e.target.closest('.srp');if(b){srSet(+b.dataset.i);snd('pop')}});
+const srSp=$('#srSpeed');
+function srSpeedSet(v){srSpeed=v;srSp.value=v}
+srSp.addEventListener('input',()=>{srSpeed=+srSp.value;srBuildT=-1});
+$('#srMax').addEventListener('click',()=>{srBuildT=-1;const s0=srSpeed,t0=performance.now();const st=now=>{const f=Math.min(1,(now-t0)/1600);srSpeedSet(Math.round(s0+(100-s0)*f));if(f<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+$('#srStop').addEventListener('click',()=>{srBuildT=-1;srShow=false;$('#srSolid').setAttribute('aria-pressed','false');srSpeedSet(0)});
+$('#srSolid').addEventListener('click',e=>{srShow=!srShow;e.currentTarget.setAttribute('aria-pressed',srShow)});
+$('#srBuild').addEventListener('click',()=>{srSpeedSet(0);srShow=false;$('#srSolid').setAttribute('aria-pressed','false');srBuildT=0;srAng=0;snd('pop')});
+(function(){const cv=$('#srCv');let drag=null;
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;srView.th-=(e.clientX-drag.x)*.008;srView.ph=Math.min(2.6,Math.max(.25,srView.ph-(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY}});
+  const up=()=>{drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();srView.R=Math.min(14,Math.max(5,srView.R*(1+e.deltaY*.001)))},{passive:false});
+  cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')srView.th+=.1;else if(e.key==='ArrowRight')srView.th-=.1;else if(e.key==='ArrowUp')srView.ph=Math.max(.25,srView.ph-.1);else if(e.key==='ArrowDown')srView.ph=Math.min(2.6,srView.ph+.1);else return;e.preventDefault()})})();
+function srLoop(now){requestAnimationFrame(srLoop);const dt=Math.min(.05,(now-srLast)/1000);srLast=now;if(!srOk||topic!=='solidos-revolucion'||!srSolid)return;
+  const sp=srSpeed/100,omega=REDUCE?sp*4:sp*sp*21+sp*1.5;let target;
+  if(srBuildT>=0){srBuildT=Math.min(1,srBuildT+dt/(REDUCE?.01:4.5));const f=srBuildT;srAng=f*2*PI;srSolid.geometry.setDrawRange(0,Math.floor(f*srSeg)*srSolid.userData.per);target=.92;
+    if(f>=1){srBuildT=-1;srShow=true;$('#srSolid').setAttribute('aria-pressed','true');xp(2,null,true)}}
+  else{srSolid.geometry.setDrawRange(0,Infinity);srAng+=omega*dt;target=srShow?.92:Math.max(0,Math.min(.92,(sp-.55)/.4))}
+  srSolidOp+=(target-srSolidOp)*Math.min(1,dt*6);srSolid.material.opacity=srSolidOp;srSolid.material.depthWrite=srSolidOp>.9;srSolid.visible=srSolidOp>.01;
+  srSpin.rotation.y=srAng;const blur=srBuildT>=0?0:Math.min(1,Math.max(0,(sp-.12)/.7));
+  srGhosts.forEach((m,k)=>{const kk=k+1;m.visible=blur>.01;m.rotation.y=srAng-kk*(blur*2*PI/SRK);m.material.opacity=.38*blur*(1-kk/(SRK+1))});
+  srFlat.material.transparent=srSolidOp>.5;srFlat.material.opacity=srSolidOp>.5?1-(srSolidOp-.5):1;
+  const rpm=srBuildT>=0?Math.round(60/4.5):Math.round(omega/(2*PI)*60);$('#srRpm').textContent=rpm+' rpm';$('#srSpeedO').textContent=Math.round(omega/(2*PI)*60)+' rpm';
+  const b=$('#srBadge'),is3=srSolidOp>.5;const html=is3?`<i>3D</i><span>${srCur.name}</span>`:srBuildT>=0?`<i>↻</i><span>Construyendo: ${Math.round(srBuildT*100)}%</span>`:`<i>2D</i><span>${srCur.fig}</span>`;if(b.innerHTML!==html)b.innerHTML=html;
+  const v=srView,sp2=Math.sin(v.ph);srCam.position.set(v.R*sp2*Math.sin(v.th),v.R*Math.cos(v.ph),v.R*sp2*Math.cos(v.th));srCam.lookAt(0,0,0);srR.render(srScene,srCam)}
+srSet(0);requestAnimationFrame(srLoop);
+
+/* Íconos 3D de los sólidos para el juego */
+let SRICON=null;
+function srIcons(){if(SRICON)return SRICON;SRICON={};if(!srOk)return SRICON;
+  try{const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(150,150,false);
+    const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x8892a6,.95));const L=new THREE.DirectionalLight(0xffffff,.7);L.position.set(4,8,6);sc.add(L);
+    const cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.set(4.2,3.4,6.4);cam.lookAt(0,0,0);
+    [...SRS,...Object.entries(SRX).map(([id,o])=>({id,...o}))].forEach(s=>{const m=new THREE.Mesh(new THREE.LatheGeometry(s.prof.map(p=>new THREE.Vector2(Math.max(0,p[0]),p[1])),64),new THREE.MeshStandardMaterial({color:s.col,roughness:.42,side:THREE.DoubleSide}));
+      sc.add(m);r.render(sc,cam);SRICON[s.id]=r.domElement.toDataURL('image/png');sc.remove(m);m.geometry.dispose();m.material.dispose()});
+    r.dispose();if(r.forceContextLoss)r.forceContextLoss()}catch(e){}
+  return SRICON}
+
+/* Juego: ¿Qué sólido se forma? */
+(function(){
+  const CASES=[
+    {pts:circPts(0,0,1.6,-PI/2,PI/2,40).concat([[0,1.6]]),fig:'un semicírculo',ax:'su diámetro',ans:'esfera'},
+    {pts:circPts(0,0,1.6,0,2*PI,60),fig:'un círculo',ax:'su diámetro',ans:'esfera'},
+    {pts:[[0,-1.5],[1,-1.5],[1,1.5],[0,1.5]],fig:'un rectángulo alto',ax:'su lado largo',ans:'cilindro'},
+    {pts:[[0,-.6],[2.2,-.6],[2.2,.6],[0,.6]],fig:'un rectángulo ancho',ax:'su lado corto',ans:'cilindro'},
+    {pts:[[0,-1.4],[1.5,-1.4],[0,1.7]],fig:'un triángulo rectángulo',ax:'uno de sus catetos',ans:'cono'},
+    {pts:[[-1.1,-1.4],[1.1,-1.4],[0,1.6]],fig:'un triángulo isósceles',ax:'su eje de simetría',ans:'cono'},
+    {pts:[[0,-1.3],[1.6,-1.3],[.85,1.3],[0,1.3]],fig:'un trapecio rectángulo',ax:'su lado recto',ans:'tronco'},
+    {pts:circPts(1.45,0,.62,0,2*PI,48),fig:'un círculo',ax:'una recta que no lo toca',ans:'toro'},
+    {pts:[[.75,-1.3],[1.5,-1.3],[1.5,1.3],[.75,1.3]],fig:'un rectángulo',ax:'una recta separada de él',ans:'tubo'},
+    {pts:[[0,-1.6],[1.6,0],[0,1.6]],fig:'un triángulo rectángulo',ax:'su hipotenusa',ans:'doblecono'}];
+  const ALL=['esfera','cilindro','cono','tronco','toro','tubo','doblecono'];let order,round,cur,tries;const R=8;
+  const g=Shell($('#gLathe'),{key:'lathe',title:'¿Qué sólido se forma?',how:'Mira la figura y su eje de giro (la línea roja punteada). Imagina que la figura da una vuelta completa alrededor del eje y elige el sólido que se forma. Son 8 rondas.',start});
+  function start(){srIcons();order=shuffle(CASES.slice()).slice(0,R);round=0;next()}
+  function next(){if(!g.running)return;if(round>=R){g.end();return}cur=order[round++];tries=0;delete g.stage.dataset.lock;g.x(`Ronda ${round} de ${R}`);g.time(1-(round-1)/R);
+    const opts=shuffle([cur.ans,...shuffle(ALL.filter(x=>x!==cur.ans)).slice(0,3)]),ic=srIcons();
+    g.stage.innerHTML=`<div class="gsub">Si ${cur.fig} gira alrededor de <b>${cur.ax}</b>, ¿qué sólido se forma?</div>${srFigSVG(cur.pts,'#FFE15A',{arrow:1,cls:'lathefig popin'})}
+      <div class="gopts bopts lopts">${opts.map(id=>`<button class="gopt bopt" data-id="${id}">${ic[id]?`<img src="${ic[id]}" alt="">`:''}<span>${srName(id)}</span></button>`).join('')}</div><div class="gfb"></div>`;
+    g.stage.querySelector('.lathefig polygon').setAttribute('fill','#FFE15A');g.stage.querySelector('.lathefig line').setAttribute('stroke','#FF6FB0');
+    g.stage.querySelectorAll('.bopt').forEach(b=>b.onclick=()=>answer(b))}
+  function answer(b){if(!g.running||g.stage.dataset.lock)return;const fb=g.stage.querySelector('.gfb');tries++;
+    if(b.dataset.id===cur.ans){g.stage.dataset.lock=1;b.classList.add('right');snd('ok');g.add(tries===1?20:10,b);burstAt(b,20);fb.textContent=`¡Correcto! ${cur.fig[0].toUpperCase()+cur.fig.slice(1)} que gira alrededor de ${cur.ax} forma ${/^[aeiou]/i.test(srName(cur.ans))?'un':'un'} ${srName(cur.ans).toLowerCase()}.`.replace('un esfera','una esfera');g.later(next,1900)}
+    else{b.classList.add('wrong');b.disabled=true;snd('bad');fb.textContent='No es ese. Imagina cada punto de la figura dando una vuelta completa alrededor del eje.'}}
+})();
+
+/* Ejercicios */
+const P314=v=>+(+v).toFixed(2);
+function srE1(r,h){const V=P314(3.14*r*r*h);return{tag:'Cilindro',title:`Un rectángulo de ${r} cm × ${h} cm gira alrededor de su lado de ${h} cm. ¿Qué sólido se forma y cuál es su volumen?`,steps:[
+    {t:'c',o:shuffle(['Cilindro','Cono','Esfera']),a:'Cilindro',p:'¿Qué sólido se forma?',h:'Un rectángulo que gira sobre uno de sus lados.',ok:'Se forma un cilindro.'},
+    {t:'n',a:r,p:'¿Cuánto mide el radio de la base? (cm)',h:'El radio es el lado que NO está sobre el eje.',ok:`r = ${r} cm y la altura es el lado del eje: h = ${h} cm.`},
+    {t:'n',a:r*r,p:`r² = ${r}² = ?`,h:`${r} × ${r}.`,ok:`r² = ${r*r}`},
+    {t:'n',a:V,tol:.011,p:`V = π · r² · h = 3.14 × ${r*r} × ${h} = ?`,h:`Primero ${r*r} × ${h} = ${r*r*h}; luego × 3.14.`,ok:`V = ${f2(V)} cm³`}],
+    done:`Cilindro: V = 3.14 × ${r}² × ${h} = <b>${f2(V)} cm³</b>`}}
+function srE2(r,h){const A=P314(3.14*r*r*h),V=P314(A/3);return{tag:'Cono',title:`Un triángulo rectángulo con catetos de ${r} cm y ${h} cm gira alrededor del cateto de ${h} cm. Calcula el volumen del sólido.`,steps:[
+    {t:'c',o:shuffle(['Cono','Cilindro','Tronco de cono']),a:'Cono',p:'¿Qué sólido se forma?',h:'Un triángulo rectángulo que gira sobre un cateto.',ok:`Un cono de radio ${r} cm y altura ${h} cm.`},
+    {t:'n',a:A,tol:.011,p:`Primero calcula π · r² · h = 3.14 × ${r*r} × ${h} = ?`,h:`${r*r} × ${h} = ${r*r*h}; luego × 3.14.`,ok:`= ${f2(A)}`},
+    {t:'n',a:V,tol:.011,p:`El cono es la tercera parte: ${f2(A)} ÷ 3 = ?`,h:'Divide entre 3.',ok:`V = ${f2(V)} cm³`}],
+    done:`Cono: V = (3.14 × ${r}² × ${h}) ÷ 3 = <b>${f2(V)} cm³</b>`}}
+function srE3(r){const c=r**3,A=P314(3.14*c),V=P314(4*A/3);return{tag:'Esfera',title:`Un semicírculo de radio ${r} cm gira alrededor de su diámetro. Calcula el volumen del sólido.`,steps:[
+    {t:'c',o:shuffle(['Esfera','Cilindro','Toro (dona)']),a:'Esfera',p:'¿Qué sólido se forma?',h:'Un semicírculo que gira sobre su diámetro.',ok:`Una esfera de radio ${r} cm.`},
+    {t:'n',a:c,p:`r³ = ${r}³ = ?`,h:`${r} × ${r} × ${r}.`,ok:`r³ = ${c}`},
+    {t:'n',a:A,tol:.011,p:`3.14 × ${c} = ?`,h:'Multiplica por 3.14.',ok:`= ${f2(A)}`},
+    {t:'n',a:V,tol:.011,p:`Multiplica por 4 y divide entre 3: ${f2(A)} × 4 ÷ 3 = ?`,h:`${f2(A)} × 4 = ${f2(A*4)}; luego ÷ 3.`,ok:`V = ${f2(V)} cm³`}],
+    done:`Esfera: V = (4 ÷ 3) × 3.14 × ${r}³ = <b>${f2(V)} cm³</b>`}}
+function srE4(a,b){const V1=P314(3.14*a*a*b),V2=P314(3.14*b*b*a);return{tag:'Comparar',title:`Un rectángulo de ${a} cm × ${b} cm puede girar sobre el lado de ${b} cm o sobre el de ${a} cm. ¿Cuál cilindro tiene más volumen?`,steps:[
+    {t:'n',a:V1,tol:.011,p:`Girando sobre el lado de ${b}: r = ${a}, h = ${b}. V = 3.14 × ${a*a} × ${b} = ?`,h:`${a*a} × ${b} = ${a*a*b}; × 3.14.`,ok:`V₁ = ${f2(V1)} cm³`},
+    {t:'n',a:V2,tol:.011,p:`Girando sobre el lado de ${a}: r = ${b}, h = ${a}. V = 3.14 × ${b*b} × ${a} = ?`,h:`${b*b} × ${a} = ${b*b*a}; × 3.14.`,ok:`V₂ = ${f2(V2)} cm³`},
+    {t:'c',o:[`Sobre el lado de ${b} cm`,`Sobre el lado de ${a} cm`],a:V1>V2?`Sobre el lado de ${b} cm`:`Sobre el lado de ${a} cm`,p:'¿Cuál tiene más volumen?',h:'Compara los dos resultados.',ok:'El radio pesa más que la altura porque se eleva al cuadrado.'}],
+    done:`V₁ = ${f2(V1)} cm³ y V₂ = ${f2(V2)} cm³. Gana el cilindro con el radio más grande.`}}
+function srE5(){const C=pick([['un círculo','una recta que no lo toca','Toro (dona)',['Esfera','Cilindro hueco']],['un rectángulo','una recta separada de él, paralela a un lado','Cilindro hueco',['Cilindro','Toro (dona)']],['un triángulo rectángulo','su hipotenusa','Doble cono',['Cono','Tronco de cono']],['un trapecio rectángulo','su lado recto','Tronco de cono',['Cono','Cilindro']]]);
+  return{tag:'Identificar',title:`¿Qué sólido se forma cuando ${C[0]} gira alrededor de ${C[1]}?`,steps:[
+    {t:'c',o:shuffle([C[2],...C[3]]),a:C[2],p:'Elige el sólido:',h:'Imagina cada punto de la figura dando una vuelta completa alrededor del eje. Puedes probarlo en el torno.',ok:`Se forma: ${C[2].toLowerCase()}.`}],
+    done:`${C[0][0].toUpperCase()+C[0].slice(1)} girando alrededor de ${C[1]} forma: <b>${C[2]}</b>.`}}
+StepSet({key:'srx',list:'#srList',prog:'#srProg',progTxt:'#srProgTxt',btn:'#srNew',
+  def:()=>[srE1(3,5),srE2(3,4),srE3(3),srE4(2,5),srE5()],
+  gen:()=>{const a=rnd(2,4),b=rnd(5,8);return[srE1(rnd(2,6),rnd(3,10)),srE2(rnd(2,6),pick([3,6,9])),srE3(rnd(2,6)),srE4(a,b),srE5()]}});
+
+/* =========================================================
+   CONGRUENCIA Y SEMEJANZA DE TRIÁNGULOS
+   ========================================================= */
+const CGP=[[0,0],[4,0],[4,3]];
+const cgLen=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+let cgB={th:2.4,sx:-1},cgT=0,cgAnim=0;
+function cgTransform(p,k,th,sx){const x=p[0]*sx*k,y=p[1]*k;return[x*Math.cos(th)-y*Math.sin(th),x*Math.sin(th)+y*Math.cos(th)]}
+function cgDraw(){const k=+$('#cgK').value,px=33,AX=60,AY=300,e=cgT<.5?2*cgT*cgT:1-Math.pow(-2*cgT+2,2)/2;$('#cgKo').textContent=f2(k);
+  const loc0=CGP.map(p=>cgTransform(p,k,cgB.th,cgB.sx)),cx=loc0.reduce((s,p)=>s+p[0],0)/3,cy=loc0.reduce((s,p)=>s+p[1],0)/3;
+  const S={x:465-cx*px,y:170+cy*px},th=cgB.th*(1-e),sx=cgB.sx+(1-cgB.sx)*e,tx=S.x+(AX-S.x)*e,ty=S.y+(AY-S.y)*e;
+  const A=CGP.map(p=>[AX+p[0]*px,AY-p[1]*px]),B=CGP.map(p=>{const q=cgTransform(p,k,th,sx);return[tx+q[0]*px,ty-q[1]*px]});
+  const P=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+  const lab=(pts,i,j,t,c)=>{const m=[(pts[i][0]+pts[j][0])/2,(pts[i][1]+pts[j][1])/2],g=[(pts[0][0]+pts[1][0]+pts[2][0])/3,(pts[0][1]+pts[1][1]+pts[2][1])/3],d=Math.hypot(m[0]-g[0],m[1]-g[1])||1;
+    return`<text x="${(m[0]+(m[0]-g[0])/d*16).toFixed(1)}" y="${(m[1]+(m[1]-g[1])/d*16+5).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="14" fill="${c}">${t}</text>`};
+  let s=`<polygon points="${P(A)}" fill="color-mix(in srgb,var(--tc) 22%,transparent)" stroke="var(--tc)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${A[1][0]-12} ${A[1][1]}v-12h12" fill="none" stroke="var(--tc)" stroke-width="1.6"/>`+lab(A,0,1,'4','var(--tc)')+lab(A,1,2,'3','var(--tc)')+lab(A,2,0,'5','var(--tc)');
+  s+=`<polygon points="${P(B)}" fill="color-mix(in srgb,var(--pop1) ${e>.98?14:24}%,transparent)" stroke="var(--pop1)" stroke-width="3" stroke-linejoin="round" ${e>.98&&k===1?'stroke-dasharray="8 5"':''}/>`;
+  if(e<.02)s+=lab(B,0,1,f2(4*k),'var(--pop1)')+lab(B,1,2,f2(3*k),'var(--pop1)')+lab(B,2,0,f2(5*k),'var(--pop1)');
+  s+=`<text x="${AX}" y="22" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="18" fill="var(--tc)">Triángulo A</text>`+(e<.5?`<text x="420" y="22" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="18" fill="var(--pop1)">Triángulo B</text>`:'');
+  $('#cgSvg').innerHTML=s;
+  const done=cgT>=1,same=k===1;
+  $('#cgRead').innerHTML=`<div class="big" style="font-size:clamp(1.4rem,3vw,2rem)">${done?(same?'¡Coinciden! Son congruentes ≅':`Misma forma, distinto tamaño: semejantes ~`):'¿Coincidirán?'}</div>
+    <p class="pt">${done?(same?'Al moverlo, girarlo y voltearlo, B queda exactamente encima de A: mismos lados y mismos ángulos.':`Los ángulos coinciden, pero cada lado de B mide ${f2(k)} veces el de A. La razón de semejanza es k = ${f2(k)}.`):'B está girado y volteado. Compara sus lados con los de A y presiona Superponer.'}</p>
+    <table class="ratios"><thead><tr><th>Lado</th><th>A</th><th>B</th><th>B ÷ A</th></tr></thead><tbody>
+    ${[['Cateto corto',3],['Cateto largo',4],['Hipotenusa',5]].map(([n,v])=>`<tr><td>${n}</td><td>${v}</td><td>${f2(v*k)}</td><td><b>${f2(k)}</b></td></tr>`).join('')}</tbody></table>
+    <p class="pt" style="margin-top:8px">Ángulos en los dos: 90°, 53.1° y 36.9°.</p>`}
+function cgGo(to){const from=cgT,t0=performance.now();cancelAnimationFrame(cgAnim);const st=now=>{const f=REDUCE?1:Math.min(1,(now-t0)/1500);cgT=from+(to-from)*f;cgDraw();if(f<1)cgAnim=requestAnimationFrame(st);else if(to===1){snd('ok');xp(1,null,true)}};cgAnim=requestAnimationFrame(st)}
+$('#cgGo').addEventListener('click',()=>cgGo(cgT>=1?0:1));
+$('#cgNew').addEventListener('click',()=>{cgB={th:.5+Math.random()*5.2,sx:Math.random()<.5?-1:1};cgT=0;cgDraw();snd('pop')});
+$('#cgK').addEventListener('input',()=>{cgT=0;cgDraw()});
+cgDraw();
+
+/* Criterios */
+const CRIT=[
+  {id:'LLL',g:'Congruencia',k:1,sides:[0,1,2],angles:[],t:'Lado - Lado - Lado',x:'Si los <b>tres lados</b> de un triángulo miden lo mismo que los tres lados del otro, los triángulos son congruentes. Ya no hace falta revisar los ángulos.'},
+  {id:'LAL',g:'Congruencia',k:1,sides:[0,2],angles:[0],t:'Lado - Ángulo - Lado',x:'Si dos lados son iguales y también es igual el <b>ángulo que forman entre ellos</b>, los triángulos son congruentes.'},
+  {id:'ALA',g:'Congruencia',k:1,sides:[0],angles:[0,1],t:'Ángulo - Lado - Ángulo',x:'Si dos ángulos son iguales y también el <b>lado que está entre ellos</b>, los triángulos son congruentes.'},
+  {id:'AA',g:'Semejanza',k:1.45,sides:[],angles:[0,1],t:'Ángulo - Ángulo',x:'Si dos ángulos son iguales, el tercero también lo es (los tres suman 180°). Con eso los triángulos ya son <b>semejantes</b>.'},
+  {id:'LLL~',g:'Semejanza',k:1.5,sides:[0,1,2],nums:1,angles:[],t:'Lados proporcionales',x:'Si al dividir cada lado del grande entre su lado correspondiente del chico <b>siempre sale el mismo número</b>, son semejantes: 7.5 ÷ 5 = 9 ÷ 6 = 10.5 ÷ 7 = 1.5.'},
+  {id:'LAL~',g:'Semejanza',k:1.5,sides:[0,2],nums:1,angles:[0],t:'Lado - Ángulo - Lado proporcional',x:'Si dos lados son proporcionales (misma razón) y el ángulo entre ellos es igual, son semejantes.'}];
+let cgCrit=0;const CT=[[0,0],[5,0],[1.6,3.4]],SCOL=['#2563EB','#DB2777','#16A34A'],SLEN=[5,6,7];
+$('#cgCrit').innerHTML=CRIT.map((c,i)=>`<button class="tbtn" data-i="${i}" aria-pressed="${i===0}">${c.g==='Semejanza'?'~ ':'≅ '}${c.id.replace('~','')}</button>`).join('');
+function cgCritDraw(){const c=CRIT[cgCrit],px=34,tris=[{o:[40,250],k:1,th:0},{o:[c.k>1?330:350,c.k>1?262:250],k:c.k,th:-.18}];let s='';
+  tris.forEach((T,ti)=>{const pts=CT.map(p=>{const x=p[0]*T.k,y=p[1]*T.k,X=x*Math.cos(T.th)-y*Math.sin(T.th),Y=x*Math.sin(T.th)+y*Math.cos(T.th);return[T.o[0]+X*px,T.o[1]-Y*px]});
+    s+=`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${ti?'color-mix(in srgb,var(--pop1) 14%,transparent)':'color-mix(in srgb,var(--tc) 14%,transparent)'}" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
+    const G=[(pts[0][0]+pts[1][0]+pts[2][0])/3,(pts[0][1]+pts[1][1]+pts[2][1])/3];
+    c.sides.forEach(si=>{const a=pts[si],b=pts[(si+1)%3],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],d=[b[0]-a[0],b[1]-a[1]],L=Math.hypot(...d),u=[d[0]/L,d[1]/L],n=[-u[1],u[0]];
+      s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${SCOL[si]}" stroke-width="4" stroke-linecap="round"/>`;
+      if(c.nums){const o=[m[0]-G[0],m[1]-G[1]],ol=Math.hypot(...o);s+=`<text x="${(m[0]+o[0]/ol*18).toFixed(1)}" y="${(m[1]+o[1]/ol*18+5).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="15" fill="${SCOL[si]}">${f2(SLEN[si]*T.k)}</text>`}
+      else for(let t=0;t<=si;t++){const off=(t-si/2)*6,c0=[m[0]+u[0]*off,m[1]+u[1]*off];s+=`<line x1="${(c0[0]-n[0]*8).toFixed(1)}" y1="${(c0[1]-n[1]*8).toFixed(1)}" x2="${(c0[0]+n[0]*8).toFixed(1)}" y2="${(c0[1]+n[1]*8).toFixed(1)}" stroke="${SCOL[si]}" stroke-width="3"/>`}});
+    c.angles.forEach(ai=>{const V=pts[ai],A1=pts[(ai+1)%3],A2=pts[(ai+2)%3],u1=[A1[0]-V[0],A1[1]-V[1]],u2=[A2[0]-V[0],A2[1]-V[1]],l1=Math.hypot(...u1),l2=Math.hypot(...u2);
+      const col=ai===0?'#F59E0B':'#7C3AED';for(let r=0;r<=ai;r++){const R=22+r*7,p1=[V[0]+u1[0]/l1*R,V[1]+u1[1]/l1*R],p2=[V[0]+u2[0]/l2*R,V[1]+u2[1]/l2*R],cr=u1[0]*u2[1]-u1[1]*u2[0];
+        s+=`<path d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}A${R} ${R} 0 0 ${cr>0?1:0} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="3.5"/>`}})});
+  s+=`<text x="40" y="26" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="17" fill="var(--ink)">${c.g==='Congruencia'?'△ABC ≅ △DEF':'△ABC ~ △DEF'}</text>`;
+  $('#cgCritSvg').innerHTML=s;
+  $('#cgCritRead').innerHTML=`<span class="badge2" style="background:${c.g==='Congruencia'?'var(--tc)':'#7C3AED'}">${c.g}</span><div class="big" style="font-size:clamp(1.3rem,3vw,1.8rem);margin-top:8px">${c.t}</div><p>${c.x}</p>
+    <p class="pt">Las marcas del mismo color señalan las partes que se comparan: rayitas en los lados y arcos en los ángulos.</p>`;
+  $('#cgCrit').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cgCrit))}
+$('#cgCrit').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){cgCrit=+b.dataset.i;cgCritDraw();snd('pop')}});
+cgCritDraw();
+
+/* Sombras */
+function cgShadow(){const s1=+$('#cgS1').value,s2=+$('#cgS2').value,ph=1.6,H=ph*s2/s1;$('#cgS1o').textContent=f2(s1)+' m';$('#cgS2o').textContent=s2+' m';
+  const gy=262,px=Math.min(520/(s1+s2+3),220/Math.max(H,ph)),x0=76,tx=x0+(s1+2.2)*px;
+  const pTop=[x0,gy-ph*px],pEnd=[x0+s1*px,gy],tTop=[tx,gy-H*px],tEnd=[tx+s2*px,gy];
+  let s=`<rect x="0" y="${gy}" width="640" height="38" fill="color-mix(in srgb,var(--ok) 30%,var(--surface))"/>
+    <circle cx="26" cy="26" r="16" fill="#FFC400"/>`;
+  s+=`<polygon points="${pTop.join(',')} ${x0},${gy} ${pEnd.join(',')}" fill="color-mix(in srgb,var(--pop2) 30%,transparent)" stroke="var(--pop2)" stroke-width="2"/>
+    <polygon points="${tTop.join(',')} ${tx},${gy} ${tEnd.join(',')}" fill="color-mix(in srgb,var(--tc) 20%,transparent)" stroke="var(--tc)" stroke-width="2"/>
+    <line x1="${pTop[0]-30}" y1="${pTop[1]-30*(ph*px)/(s1*px)}" x2="${pEnd[0]}" y2="${pEnd[1]}" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="${tTop[0]-40}" y1="${tTop[1]-40*(H*px)/(s2*px)}" x2="${tEnd[0]}" y2="${tEnd[1]}" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 4"/>`;
+  const hh=ph*px;s+=`<g stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none"><circle cx="${x0}" cy="${gy-hh+hh*.09}" r="${hh*.09}" fill="var(--surface)"/><path d="M${x0} ${gy-hh*.82}V${gy-hh*.4}M${x0} ${gy-hh*.4}L${x0-hh*.1} ${gy}M${x0} ${gy-hh*.4}L${x0+hh*.1} ${gy}M${x0-hh*.16} ${gy-hh*.65}H${x0+hh*.16}"/></g>`;
+  const th=H*px;s+=`<rect x="${tx-th*.035}" y="${gy-th*.55}" width="${th*.07}" height="${th*.55}" fill="#8B5A2B"/><circle cx="${tx}" cy="${gy-th*.68}" r="${th*.2}" fill="#2E9E5A"/><circle cx="${tx-th*.12}" cy="${gy-th*.55}" r="${th*.15}" fill="#3DB26A"/><circle cx="${tx+th*.12}" cy="${gy-th*.56}" r="${th*.15}" fill="#3DB26A"/><circle cx="${tx}" cy="${gy-th*.85}" r="${th*.15}" fill="#3DB26A"/>`;
+  const T=(x,y,t,c,a='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" font-family="JetBrains Mono,monospace" font-weight="800" font-size="13" fill="${c}">${t}</text>`;
+  s+=T((x0+pEnd[0])/2,gy+18,f2(s1)+' m','var(--ink)')+T((tx+tEnd[0])/2,gy+18,s2+' m','var(--ink)')+T(x0-6,gy-hh/2,'1.6 m','var(--pop2)','end')+`<text x="${(tx+8).toFixed(1)}" y="${(gy-th*.28).toFixed(1)}" font-family="JetBrains Mono,monospace" font-weight="800" font-size="14" fill="var(--tc)" paint-order="stroke" stroke="var(--surface)" stroke-width="4">altura = ${f2(H)} m</text>`;
+  $('#cgShSvg').innerHTML=s;
+  $('#cgShRead').innerHTML=`<div class="big" style="font-size:clamp(1.5rem,3.4vw,2.2rem)">El árbol mide ${f2(H)} m</div>
+    <div class="stp"><span class="k">Semejanza</span><span>${M(`altura ÷ sombra`)} es igual en los dos triángulos</span>
+    <span class="k">Razón</span><span>${M(`${s2} ÷ ${f2(s1)} = ${f2(s2/s1)}`)}: la sombra del árbol es ${f2(s2/s1)} veces la de la persona</span>
+    <span class="k">Altura</span><span>${M(`1.6 × ${f2(s2/s1)} = ${f2(H)} m`)}</span></div>
+    <p class="pt" style="margin-top:8px">Se dice que Tales de Mileto midió así la altura de una pirámide de Egipto.</p>`}
+['#cgS1','#cgS2'].forEach(id=>$(id).addEventListener('input',cgShadow));cgShadow();
+
+/* Juego: ¿Congruentes, semejantes o ninguno? */
+(function(){
+  const BASE=[[3,4,5],[4,5,6],[5,5,6],[3,5,7],[6,7,8],[4,6,8],[5,6,9],[4,7,9]];let q,combo,streak;
+  const g=Shell($('#gTri'),{key:'tri',title:'¿Congruentes, semejantes o ninguno?',how:'Compara las medidas. Congruentes: los mismos lados. Semejantes: todos los lados multiplicados por el mismo número. Ninguno: no se cumple ni una ni otra. Tienes 60 segundos.',start});
+  function triPts(a,b,c){const x=(b*b+c*c-a*a)/(2*c),y=Math.sqrt(Math.max(0,b*b-x*x));return[[0,0],[c,0],[x,y]]}
+  function make(){const s=pick(BASE),t=rnd(0,2);let s2,k=1;
+    if(t===0)s2=s.slice();else if(t===1){k=pick(s.every(v=>v%2===0)?[.5,1.5,2,3]:[1.5,2,3]);s2=s.map(v=>v*k)}
+    else{k=pick([1,2]);s2=s.map(v=>v*k);const i=rnd(0,2);s2[i]+=pick([1,-1])*k;const z=s2.slice().sort((a,b)=>a-b);if(z[0]+z[1]<=z[2]||z[0]<=0)s2[i]+=2*k}
+    const r=s2.map((v,i)=>v/s[i]);const ty=r.every(x=>Math.abs(x-1)<1e-9)?0:r.every(x=>Math.abs(x-r[0])<1e-9)?1:2;
+    return{s,s2,ty,k:r[0]}}
+  function draw(sides,cx,cy,px,th,flip,col){const P=triPts(...sides).map(p=>[p[0]*flip,p[1]]),gx=(P[0][0]+P[1][0]+P[2][0])/3,gy=(P[0][1]+P[1][1]+P[2][1])/3;
+    const S=P.map(p=>{const x=p[0]-gx,y=p[1]-gy;return[cx+(x*Math.cos(th)-y*Math.sin(th))*px,cy-(x*Math.sin(th)+y*Math.cos(th))*px]});
+    let s=`<polygon points="${S.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${col}" fill-opacity=".35" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>`;
+    const L=[sides[2],sides[0],sides[1]];[[0,1],[1,2],[2,0]].forEach(([i,j],k)=>{const m=[(S[i][0]+S[j][0])/2,(S[i][1]+S[j][1])/2],o=[m[0]-cx,m[1]-cy],ol=Math.hypot(...o)||1;
+      s+=`<text x="${(m[0]+o[0]/ol*18).toFixed(1)}" y="${(m[1]+o[1]/ol*18+6).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="17" fill="#FFFFFF">${f2(L[k])}</text>`});return s}
+  function start(){combo=1;streak=0;countdown(g,60,()=>g.end());next()}
+  function next(){if(!g.running)return;q=make();delete g.stage.dataset.lock;g.x('Combo x'+combo);const px=Math.min(13,150/Math.max(...q.s,...q.s2));
+    g.stage.innerHTML=`<svg class="tripair" viewBox="0 0 600 250" role="img" aria-label="Dos triángulos con sus medidas">${draw(q.s,150,125,px,Math.random()*6.28,1,'#FFE15A')}${draw(q.s2,450,125,px,Math.random()*6.28,Math.random()<.5?-1:1,'#7CF0FF')}</svg>
+      <div class="sorter tri3">${['Congruentes','Semejantes','Ninguno'].map((o,i)=>`<button class="gopt" data-v="${i}">${o}</button>`).join('')}</div><div class="gfb"></div>`;
+    g.stage.querySelectorAll('.gopt').forEach(b=>b.onclick=()=>answer(b))}
+  function answer(b){if(!g.running||g.stage.dataset.lock)return;g.stage.dataset.lock=1;const v=+b.dataset.v,fb=g.stage.querySelector('.gfb');
+    const a=q.s.slice().sort((x,y)=>x-y),c=q.s2.slice().sort((x,y)=>x-y),rs=c.map((x,i)=>f2(x/a[i]));
+    const why=q.ty===0?`Mismos lados (${a.join(', ')}): congruentes.`:`Ordenados: ${a.join(', ')} y ${c.map(f2).join(', ')}. Divisiones: ${c.map((x,i)=>`${f2(x)} ÷ ${a[i]} = ${rs[i]}`).join(' · ')} → ${q.ty===1?`todas iguales: semejantes (k = ${rs[0]})`:'no dan lo mismo: ninguno'}.`;
+    g.stage.querySelectorAll('.gopt').forEach(x=>{if(+x.dataset.v===q.ty)x.classList.add('right')});
+    if(v===q.ty){snd('ok');streak++;if(streak%3===0){combo=Math.min(5,combo+1);g.float('¡Combo x'+combo+'!',g.stage.querySelector('svg'),'#7CF0FF')}g.add(10*combo,b);fb.textContent=why;g.later(next,1500)}
+    else{b.classList.add('wrong');snd('bad');streak=0;combo=1;g.x('Combo x1');fb.textContent=why;g.later(next,3000)}}
+})();
+
+/* Ejercicios */
+function cgE1(s,k){const t=s.map(v=>r2(v*k));return{tag:'Lado faltante',title:`Un triángulo mide ${s.join(', ')} y otro semejante mide ${f2(t[0])}, ${f2(t[1])} y x. ¿Cuánto vale x?`,steps:[
+    {t:'n',a:r2(k),p:`Razón de semejanza: divide lados correspondientes, ${f2(t[0])} ÷ ${s[0]} = ?`,h:'Lado del grande entre lado del chico.',ok:`k = ${f2(k)}`},
+    {t:'c',o:['Sí','No'],a:'Sí',p:`¿${f2(t[1])} ÷ ${s[1]} da lo mismo?`,h:`Calcula ${f2(t[1])} ÷ ${s[1]}.`,ok:`Sí, también da ${f2(k)}: los lados son proporcionales.`},
+    {t:'n',a:t[2],p:`Entonces x = ${s[2]} × ${f2(k)} = ?`,h:`Multiplica el lado que falta del chico por la razón.`,ok:`x = ${f2(t[2])}`}],
+    done:`k = ${f2(k)} → x = ${s[2]} × ${f2(k)} = <b>${f2(t[2])}</b>`}}
+function cgE2(h,s1,s2){const r=r2(s2/s1),H=r2(h*s2/s1);return{tag:'Sombras',title:`Una persona de ${f2(h)} m proyecta una sombra de ${f2(s1)} m. A la misma hora, un poste proyecta una sombra de ${s2} m. ¿Cuánto mide el poste?`,steps:[
+    {t:'n',a:r,p:`¿Cuántas veces cabe la sombra de la persona en la del poste? ${s2} ÷ ${f2(s1)} = ?`,h:'Divide las sombras.',ok:`La sombra del poste es ${f2(r)} veces mayor.`},
+    {t:'n',a:H,p:`El poste es ${f2(r)} veces más alto: ${f2(h)} × ${f2(r)} = ?`,h:'Multiplica la altura de la persona por la razón.',ok:`El poste mide ${f2(H)} m.`}],
+    done:`Triángulos semejantes: ${f2(h)} ÷ ${f2(s1)} = H ÷ ${s2} → H = <b>${f2(H)} m</b>`}}
+function cgE3(){const C=pick([['tienen sus tres lados iguales','LLL'],['tienen dos lados iguales y el ángulo entre ellos igual','LAL'],['tienen dos ángulos iguales y el lado entre ellos igual','ALA']]);
+  return{tag:'Criterio',title:`Dos triángulos ${C[0]}. ¿Qué criterio lo demuestra?`,steps:[
+    {t:'c',o:['LLL','LAL','ALA'],a:C[1],p:'Elige el criterio de congruencia:',h:'L = lado, A = ángulo. Fíjate qué partes son iguales y en qué orden.',ok:`Criterio ${C[1]}.`},
+    {t:'c',o:['Congruentes','Solo semejantes'],a:'Congruentes',p:'Entonces los triángulos son…',h:'Si se cumple un criterio de congruencia, coinciden al superponerlos.',ok:'Son congruentes: misma forma y mismo tamaño.'}],
+    done:`${C[1]} → <b>congruentes</b>.`}}
+function cgE4(a,b){const c=180-a-b;return{tag:'Ángulo - Ángulo',title:`Un triángulo tiene ángulos de ${a}° y ${b}°. Otro tiene ángulos de ${c}° y ${a}°. ¿Son semejantes?`,steps:[
+    {t:'n',a:c,p:`Tercer ángulo del primero: 180 − ${a} − ${b} = ?`,h:'Los ángulos de un triángulo suman 180°.',ok:`${c}°`},
+    {t:'n',a:b,p:`Tercer ángulo del segundo: 180 − ${c} − ${a} = ?`,h:'También suman 180°.',ok:`${b}°`},
+    {t:'c',o:['Sí','No'],a:'Sí',p:'Los dos tienen ángulos de '+[a,b,c].sort((x,y)=>x-y).join('°, ')+'°. ¿Son semejantes?',h:'Criterio AA: con dos ángulos iguales basta.',ok:'Sí: tienen los mismos ángulos, así que son semejantes.'}],
+    done:`Ambos tienen ${a}°, ${b}° y ${c}° → <b>semejantes</b> (criterio AA).`}}
+StepSet({key:'cgx',list:'#cgList',prog:'#cgProg',progTxt:'#cgProgTxt',btn:'#cgNewEx',
+  def:()=>[cgE1([3,4,5],2),cgE2(1.5,2,12),cgE3(),cgE4(50,60),cgE1([8,10,12],1.5)],
+  gen:()=>{const s=pick([[3,4,5],[4,5,6],[5,6,7],[6,8,10],[2,3,4]]),a=pick([30,40,45,50,55,60]),b=pick([35,60,65,70,75]);
+    return[cgE1(s,pick([2,3])),cgE2(pick([1.5,1.6,1.8]),pick([1,2,3]),pick([6,9,12,15,18])),cgE3(),cgE4(a,b===a?b+5:b),cgE1(pick([[4,6,8],[6,8,10],[8,10,12],[2,4,6]].filter(t=>t[0]+t[1]>t[2])),pick([1.5,2.5]))]}});
+
 /* ---------- Navegación entre temas ---------- */
 const TOPICS={
   'cuerpos-geometricos':{num:'01',name:'Cuerpos geométricos',c:'#2563EB',g:'3D',game:'Detective de cuerpos',play:1,nav:[['c-info','Infografía'],['c-lab','Laboratorio 2D → 3D'],['c-juego','Juego'],['conceptos','Conceptos clave'],['euler','Fórmula de Euler'],['reto','Reto']]},
@@ -3801,6 +4515,9 @@ const TOPICS={
   'mcm':{num:'11',name:'Mínimo común múltiplo',c:'#0D9488',g:'mcm',game:'Ranas saltarinas',play:1,nav:[['m-que','¿Qué es?'],['m-lab','Buscador de múltiplos'],['m-juego','Juego'],['m-ejercicios','Ejercicios paso a paso']]},
   'tablas':{num:'12',name:'Tablas de multiplicar',c:'#DB2777',g:'×',game:'Cohete, Topos, Bingo y Duelo',play:1,multi:1,nav:[['tb-tabla','Elige tu tabla'],['tb-pita','Tabla pitagórica'],['tb-trucos','Trucos'],['tb-juegos','Juegos'],['tb-ejercicios','Ejercicios paso a paso']]},
   'pitagoras':{num:'13',name:'Teorema de Pitágoras',c:'#0369A1',g:'c²',game:'Escalera de bomberos y ¿Es rectángulo?',play:1,multi:1,nav:[['py-que','¿Qué es?'],['py-lab','Cuadrados de los lados'],['py-prueba','¿Por qué funciona?'],['py-usos','En la vida real'],['py-juegos','Juegos'],['py-ejercicios','Ejercicios paso a paso']]},
+  'porcentajes':{num:'14',name:'Porcentajes',c:'#CA8A04',g:'%',game:'Rebajas relámpago',play:1,nav:[['pc-que','¿Qué es?'],['pc-anim','Animación paso a paso'],['pc-usos','Descuentos y aumentos'],['pc-juego','Juego'],['pc-ejercicios','Ejercicios paso a paso']]},
+  'solidos-revolucion':{num:'15',name:'Sólidos de revolución',c:'#7E22CE',g:'↻',game:'¿Qué sólido se forma?',play:1,nav:[['sr-que','¿Qué son?'],['sr-lab','Torno de revolución'],['sr-juego','Juego'],['sr-ejercicios','Ejercicios paso a paso']]},
+  'congruencia-semejanza':{num:'16',name:'Congruencia y semejanza',c:'#BE123C',g:'≅~',game:'¿Congruentes o semejantes?',play:1,nav:[['cg-que','¿Qué es?'],['cg-lab','Superponer'],['cg-criterios','Criterios'],['cg-sombras','Medir con sombras'],['cg-juego','Juego'],['cg-ejercicios','Ejercicios paso a paso']]},
 };
 Object.entries(TOPICS).forEach(([id,t])=>{const v=document.getElementById('v-'+id);v.style.setProperty('--tc',t.c);const h=v.querySelector('.topic-head');if(h){h.dataset.glyph=t.g;const tg=h.querySelector('.tag');if(tg)tg.textContent='Tema '+t.num}});
 $('#topicList').innerHTML=Object.entries(TOPICS).map(([id,t])=>`<li><button class="topic" data-topic="${id}" style="--tc:${t.c}" title="${t.name}"><span class="n">${t.num}</span>${t.name}</button></li>`).join('');
@@ -3836,3 +4553,4 @@ showTopic(location.hash.slice(1),false);
 if(ok)requestAnimationFrame(frame);
 })();
 </script>
+</body></html>
