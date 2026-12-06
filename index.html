@@ -767,6 +767,46 @@ section.block>p.lead{margin-top:12px}
 .tripair{width:min(640px,100%);height:auto}
 .tri3{grid-template-columns:repeat(3,minmax(0,1fr));width:min(600px,100%)}
 @media (max-width:560px){.tri3{grid-template-columns:1fr}}
+/* ---------- Razones trigonométricas ---------- */
+.trf{font:600 1rem var(--f-body);display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface-2);border-radius:12px;margin-bottom:6px}
+.trf b{font-family:var(--f-mono);min-width:54px}
+.trf .frac{font-size:.85rem}
+.trduo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;align-items:center;max-width:880px;margin:0 auto}
+@media (max-width:560px){.trduo{grid-template-columns:minmax(0,1fr)}}
+.trvals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trvals div{border-radius:14px;padding:10px 6px;background:color-mix(in srgb,var(--c) 14%,var(--surface));border:2px solid var(--c);text-align:center;display:flex;flex-direction:column;gap:2px}
+.trvals span{font:700 .8rem var(--f-mono)}.trvals b{font:800 clamp(1.05rem,2.6vw,1.4rem) var(--f-mono)}.trvals small{font:600 .72rem var(--f-mono);color:var(--muted)}
+/* ---------- Truco del % (tachar dos ceros) ---------- */
+.pctrick{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:250px;color:#FFFFFF}
+.pkrow{display:flex;align-items:center;gap:16px;flex-wrap:nowrap;justify-content:center;font:800 54px/1 var(--f-mono)}
+@media (max-width:600px){.pkrow{zoom:.62}}
+.pkpct{position:relative;width:max(210px,calc(var(--d)*34px + 96px));height:160px}
+.pkpct>*{position:absolute;transition:left .8s cubic-bezier(.3,1.25,.5,1),top .8s cubic-bezier(.3,1.25,.5,1),width .8s,height .8s,transform .8s cubic-bezier(.3,1.25,.5,1),opacity .6s,border-width .8s,box-shadow .3s}
+.pknum{left:0;top:52px;line-height:1}
+.pkpct .o1,.pkpct .o2{width:20px;height:20px;border:5px solid #FFE15A;border-radius:50%}
+.pkpct .o1{left:calc(var(--d)*34px + 14px);top:50px}
+.pkpct .sl{left:calc(var(--d)*34px + 6px);top:83px;width:74px;height:7px;border-radius:4px;background:#FFE15A;transform:rotate(-58deg)}
+.pkpct .o2{left:calc(var(--d)*34px + 54px);top:100px}
+.pkpct .one{left:52px;top:100px;opacity:0;color:#FFE15A;line-height:1}
+.pkpct.hi .o1,.pkpct.hi .o2{box-shadow:0 0 0 8px rgba(255,225,90,.35)}
+.pkpct.hi .sl{box-shadow:0 0 0 6px rgba(255,225,90,.35)}
+.pkpct.fr .pknum{left:50%;top:0;transform:translateX(-50%)}
+.pkpct.fr .sl{left:calc(50% - 80px);top:66px;width:160px;transform:rotate(0)}
+.pkpct.fr .one{opacity:1;left:calc(50% - 58px);top:88px}
+.pkpct.fr .o1{left:calc(50% - 22px);top:88px;width:34px;height:54px;border-width:7px}
+.pkpct.fr .o2{left:calc(50% + 18px);top:88px;width:34px;height:54px;border-width:7px}
+.pkop{color:#7CF0FF}
+.pkprod{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font:800 clamp(2rem,6vw,3rem)/1.1 var(--f-mono);min-height:1.3em}
+.pkin{display:inline-block;animation:popin .5s cubic-bezier(.2,1.4,.4,1) backwards}
+.pkprod .x{position:relative;display:inline-block;color:#FF9BCB}
+.pkprod .x::after{content:"";position:absolute;left:-6px;right:-6px;top:48%;height:6px;border-radius:3px;background:#FF5C7A;transform:rotate(-24deg) scaleX(0);transform-origin:left center;animation:pkstrike .45s forwards;animation-delay:var(--dl)}
+@keyframes pkstrike{to{transform:rotate(-24deg) scaleX(1)}}
+.pkprod .arr{color:#7CF0FF}
+.pkprod .pkres{color:#FFE15A;display:inline-block}
+.pkprod .dot{display:inline-block;color:#FF9BCB;animation:pkdot .9s cubic-bezier(.3,1.4,.5,1) .2s backwards}
+@keyframes pkdot{from{transform:translate(70px,-40px);opacity:0}}
+.pkprod .hop{font-size:.5em;color:#FF9BCB}
+@media (prefers-reduced-motion:reduce){.pkprod .x::after{transform:rotate(-24deg)}}
 @media (max-width:1100px){.lab{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr)}
@@ -823,13 +863,13 @@ section.block>p.lead{margin-top:12px}
             <span style="left:48%;top:36%;--s:1.8rem;--r:6deg;--d:-4s">≠</span>
           </div>
           <div>
-            <div class="eyebrow">Secundaria · 16 temas · 21 juegos</div>
+            <div class="eyebrow">Secundaria · 17 temas · 23 juegos</div>
             <h1>Mate<span>máticas</span></h1>
             <p class="lede">Explora, resuelve paso a paso y juega. Cada respuesta correcta te da puntos de experiencia para subir de nivel.</p>
             <div class="hstats">
               <div class="hstat"><b id="hsLvl">1</b><span>Tu nivel</span></div>
               <div class="hstat"><b id="hsXp">0</b><span>XP</span></div>
-              <div class="hstat"><b>16</b><span>Temas</span></div>
+              <div class="hstat"><b>17</b><span>Temas</span></div>
             </div>
             <div class="by">powered by <b>elprofe chan</b></div>
           </div>
@@ -1832,18 +1872,19 @@ section.block>p.lead{margin-top:12px}
             </ul>
           </div>
           <div class="panel">
-            <h3>Tres formas de calcularlo</h3>
+            <h3>Cuatro formas de calcularlo</h3>
             <ol class="steplist">
               <li><b>Por bloques:</b> saca el 10% (÷ 10) y el 1% (÷ 100) y júntalos. Es el método de la animación.</li>
               <li><b>Con decimal:</b> convierte el porcentaje a decimal y multiplica: 35% de 80 = 0.35 × 80 = 28.</li>
               <li><b>Regla de tres:</b> 80 es a 100% como x es a 35% → x = 80 × 35 ÷ 100 = 28.</li>
+              <li><b>Tachar dos ceros:</b> el símbolo % es una rayita con dos ceros, o sea ÷ 100. 35 × 80 = 2800 → tacho dos ceros → 28.</li>
             </ol>
           </div>
         </div>
 
         <section class="block" id="pc-anim">
           <h2>Mira cómo se calcula</h2>
-          <p class="lead">Escribe un porcentaje y una cantidad, y presiona Reproducir. La animación parte el total en bloques de 10% y de 1% hasta llegar al resultado.</p>
+          <p class="lead">Escribe un porcentaje y una cantidad, elige el método y presiona Reproducir. Con <b>bloques</b>, el total se parte en pedazos de 10% y de 1%. Con el <b>truco</b>, el símbolo % se convierte en ÷100: multiplicas y tachas dos ceros.</p>
           <div class="sqctl" style="margin-bottom:12px">
             <div class="calcrow">
               <label class="pcin"><span>¿Cuánto es el</span><input id="pcP" type="number" min="1" max="100" value="35" aria-label="Porcentaje"><b>%</b></label>
@@ -1852,6 +1893,7 @@ section.block>p.lead{margin-top:12px}
               <button class="tbtn" id="pcPrev" aria-label="Paso anterior">◀ Paso</button>
               <button class="tbtn" id="pcNext" aria-label="Paso siguiente">Paso ▶</button>
             </div>
+            <div class="seg" id="pcMode" role="group" aria-label="Método" style="flex-wrap:wrap"><button class="tbtn" data-m="b" aria-pressed="true">Método de bloques</button><button class="tbtn" data-m="t" aria-pressed="false">Truco: el % es tachar dos ceros</button></div>
             <div class="chipsrow" id="pcPresets"></div>
           </div>
           <div class="pcscreen" id="pcScreen" aria-live="polite">
@@ -1859,6 +1901,7 @@ section.block>p.lead{margin-top:12px}
             <div class="pccap" id="pcCap"></div>
             <div class="pcbar" id="pcBar"></div>
             <div class="pczoom" id="pcZoom" hidden><div class="pczl">Un bloque de 10% partido en 10 pedacitos de 1%</div><div class="pcbar sm" id="pcBar2"></div></div>
+            <div class="pctrick" id="pcTrick" hidden></div>
             <div class="pcsum" id="pcSum"></div>
             <div class="pcdots" id="pcDots"></div>
           </div>
@@ -2042,6 +2085,113 @@ section.block>p.lead{margin-top:12px}
           <p class="lead">Encuentra la razón de semejanza, lados faltantes y alturas. Si hay decimales, escríbelos con punto.</p>
           <div class="exbar"><div class="prog" aria-hidden="true"><i id="cgProg"></i></div><b id="cgProgTxt"></b><button class="tbtn" id="cgNewEx">Generar ejercicios nuevos</button></div>
           <div class="exlist" id="cgList"></div>
+        </section>
+      </div>
+
+      <!-- ===================== RAZONES TRIGONOMÉTRICAS ===================== -->
+      <div class="view" id="v-trigonometria" hidden>
+        <div class="topic-head" id="tr-que"><div>
+          <div class="tag">Tema</div>
+          <h2>Razones trigonométricas</h2>
+          <p>En un triángulo rectángulo, el <b>seno</b>, el <b>coseno</b> y la <b>tangente</b> comparan dos de sus lados según uno de sus ángulos agudos, que llamamos <span class="math">θ</span> (theta). Sirven para calcular alturas y distancias que no se pueden medir directamente.</p>
+        </div></div>
+        <div class="rgrid">
+          <div class="panel">
+            <h3>Los lados según el ángulo θ</h3>
+            <svg class="gsvg" viewBox="0 0 300 200" role="img" aria-label="Triángulo rectángulo con cateto opuesto, cateto adyacente e hipotenusa">
+              <polygon points="40,170 250,170 250,40" fill="color-mix(in srgb,var(--tc) 14%,var(--surface))" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+              <line x1="40" y1="170" x2="250" y2="40" stroke="var(--tc)" stroke-width="5" stroke-linecap="round"/>
+              <line x1="250" y1="170" x2="250" y2="40" stroke="var(--pop1)" stroke-width="5" stroke-linecap="round"/>
+              <line x1="40" y1="170" x2="250" y2="170" stroke="var(--pop2)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M232 170v-18h18" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+              <path d="M78 170A38 38 0 0 0 72 150" fill="none" stroke="#F59E0B" stroke-width="3"/>
+              <text x="86" y="162" font-family="JetBrains Mono,monospace" font-weight="800" font-size="16" fill="#D97706">θ</text>
+              <text x="132" y="96" font-family="JetBrains Mono,monospace" font-weight="800" font-size="14" fill="var(--tc)" transform="rotate(-32 132 96)">hipotenusa</text>
+              <text x="258" y="110" font-family="JetBrains Mono,monospace" font-weight="800" font-size="13" fill="var(--pop1)">opuesto</text>
+              <text x="145" y="190" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="13" fill="var(--pop2)">adyacente</text>
+            </svg>
+            <ul class="dlist" style="margin-top:6px">
+              <li><span class="k" style="background:var(--pop1)">Opuesto</span><span>El cateto que está enfrente del ángulo θ.</span></li>
+              <li><span class="k" style="background:var(--pop2)">Adyacente</span><span>El cateto que forma el ángulo θ (está pegado a él).</span></li>
+              <li><span class="k" style="background:var(--tc)">Hipotenusa</span><span>El lado más largo, frente al ángulo recto. Nunca cambia.</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Las tres razones</h3>
+            <div class="trf"><b>sen θ</b> = <span class="frac"><span>cateto opuesto</span><span>hipotenusa</span></span></div>
+            <div class="trf"><b>cos θ</b> = <span class="frac"><span>cateto adyacente</span><span>hipotenusa</span></span></div>
+            <div class="trf"><b>tan θ</b> = <span class="frac"><span>cateto opuesto</span><span>cateto adyacente</span></span></div>
+            <p class="pt" style="margin-top:10px">Para recordarlo: <b>CO-H, CA-H, CO-CA</b> (seno, coseno, tangente).</p>
+          </div>
+          <div class="panel">
+            <h3>Ángulos notables</h3>
+            <table class="ratios trtab"><thead><tr><th>θ</th><th>sen</th><th>cos</th><th>tan</th></tr></thead><tbody>
+              <tr><td>30°</td><td>0.5</td><td>0.866</td><td>0.577</td></tr>
+              <tr><td>45°</td><td>0.707</td><td>0.707</td><td>1</td></tr>
+              <tr><td>60°</td><td>0.866</td><td>0.5</td><td>1.732</td></tr></tbody></table>
+            <p class="pt" style="margin-top:10px">Para otros ángulos se usa la calculadora en modo grados (DEG). Para encontrar un ángulo se usan las teclas sin⁻¹, cos⁻¹ y tan⁻¹.</p>
+          </div>
+        </div>
+
+        <section class="block" id="tr-lab">
+          <h2>Laboratorio del ángulo</h2>
+          <p class="lead">Mueve el ángulo y el tamaño del triángulo. Fíjate: si cambias solo el tamaño, el seno, el coseno y la tangente <b>no cambian</b>. Dependen solo del ángulo.</p>
+          <div class="sqlab wide">
+            <div class="sqbox" style="display:block"><div class="trduo"><svg id="trSvg" class="gsvg" viewBox="0 0 360 300" role="img" aria-label="Triángulo rectángulo con el ángulo θ"></svg><svg id="trCirc" class="gsvg" viewBox="0 0 240 250" role="img" aria-label="Círculo unitario"></svg></div></div>
+            <div class="sqside">
+              <div class="sqctl">
+                <div class="param"><label for="trA">Ángulo θ</label><output id="trAo" class="math"></output><input type="range" id="trA" min="5" max="85" value="35"></div>
+                <div class="param"><label for="trH">Hipotenusa</label><output id="trHo" class="math"></output><input type="range" id="trH" min="5" max="20" value="12"></div>
+                <div class="calcrow"><button class="tbtn" id="trSwap" aria-pressed="false">Ver desde el otro ángulo</button>
+                  <span class="chipsrow"><button class="chip2" data-a="30">30°</button><button class="chip2" data-a="45">45°</button><button class="chip2" data-a="60">60°</button></span></div>
+              </div>
+              <div class="sqread" id="trRead" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="tr-resolver">
+          <h2>Resuelve un triángulo</h2>
+          <p class="lead">Si conoces un ángulo agudo y un lado, puedes calcular los otros dos lados. Elige qué lado conoces y la página te dice qué razón usar.</p>
+          <div class="sqlab">
+            <div class="sqctl">
+              <div class="param"><label for="trSA">Ángulo θ</label><output id="trSAo" class="math"></output><input type="range" id="trSA" min="5" max="85" value="40"></div>
+              <div class="seg" role="group" aria-label="Lado conocido" style="flex-wrap:wrap"><button class="tbtn" data-k="h" aria-pressed="true">Conozco la hipotenusa</button><button class="tbtn" data-k="a" aria-pressed="false">Conozco el adyacente</button><button class="tbtn" data-k="o" aria-pressed="false">Conozco el opuesto</button></div>
+              <label class="pcin"><span>Mide</span><input id="trSV" type="number" min="0.1" step="0.1" value="10" aria-label="Medida del lado conocido"></label>
+            </div>
+            <div class="sqread" id="trSolve" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="block" id="tr-clino">
+          <h2>Mide la altura de un edificio</h2>
+          <p class="lead">Con un clinómetro (o una app del celular) se mide el ángulo de elevación hasta la punta del edificio. Con la distancia y la tangente sale la altura.</p>
+          <div class="sqlab wide">
+            <div class="sqbox"><svg id="trClSvg" class="gsvg" viewBox="0 0 640 300" role="img" aria-label="Persona mirando la punta de un edificio"></svg></div>
+            <div class="sqside">
+              <div class="sqctl">
+                <div class="param"><label for="trCd">Distancia al edificio</label><output id="trCdo" class="math"></output><input type="range" id="trCd" min="10" max="60" value="30"></div>
+                <div class="param"><label for="trCa">Ángulo de elevación</label><output id="trCao" class="math"></output><input type="range" id="trCa" min="10" max="70" value="40"></div>
+              </div>
+              <div class="sqread" id="trClRead"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="tr-juegos">
+          <h2>Juegos</h2>
+          <p class="lead">Primero aprende a reconocer los lados; después encuentra la razón correcta.</p>
+          <div style="display:flex;flex-direction:column;gap:22px">
+            <div id="gSide"></div>
+            <div id="gRatio"></div>
+          </div>
+        </section>
+
+        <section class="block" id="tr-ejercicios">
+          <h2>Ejercicios paso a paso</h2>
+          <p class="lead">Las razones escríbelas como fracción (por ejemplo 3/5). Las medidas con decimales, con punto (por ejemplo 7.66).</p>
+          <div class="exbar"><div class="prog" aria-hidden="true"><i id="trProg"></i></div><b id="trProgTxt"></b><button class="tbtn" id="trNew">Generar ejercicios nuevos</button></div>
+          <div class="exlist" id="trList"></div>
         </section>
       </div>
 
@@ -4096,8 +4246,8 @@ const f2=v=>fmt(+(+v).toFixed(2),2);
 const r2=v=>+(+v).toFixed(2);
 $('#pcGrid').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<25?'on':''}"></i>`).join('');
 $('#pcBar').insertAdjacentHTML('afterend','<div class="pctot" id="pcTotRow"></div>');
-const PC={p:35,N:80,T:3,u:5,steps:[],i:0,timer:0,playing:false,done:new Set()};
-function pcBuild(){let p=Math.round(+$('#pcP').value||0),N=+$('#pcN').value||0;p=Math.max(1,Math.min(100,p));if(!(N>0))N=80;$('#pcP').value=p;$('#pcN').value=N;
+const PC={p:35,N:80,T:3,u:5,steps:[],i:0,timer:0,playing:false,done:new Set(),mode:'b'};
+function pcBuild(){let p=Math.round(+$('#pcP').value||0),N=+$('#pcN').value||0;p=Math.max(1,Math.min(100,p));if(!(N>0))N=80;$('#pcP').value=p;$('#pcN').value=N;if(PC.mode==='t'){pcBuildTrick(p,N);return}
   const T=Math.floor(p/10),u=p%10,ten=N/10,one=N/100,res=N*p/100;Object.assign(PC,{p,N,T,u});
   $('#pcBar').innerHTML=Array.from({length:10},(_,i)=>`<div class="blk" style="--d:${(i*.07).toFixed(2)}s"><small>10%</small><b>${f2(ten)}</b></div>`).join('');
   $('#pcBar2').className='pcbar sm full split';$('#pcBar2').innerHTML=Array.from({length:10},(_,i)=>`<div class="blk" style="--d:${(i*.09).toFixed(2)}s"><small>1%</small><b>${f2(one)}</b></div>`).join('');
@@ -4111,7 +4261,7 @@ function pcBuild(){let p=Math.round(+$('#pcP').value||0),N=+$('#pcN').value||0;p
   if(T>0&&u>0)S.push({l:`Paso ${n++} · Suma`,c:'Juntamos los dos pedazos:',st:2,tens:1,zoom:1,sum:`${T*10}% + ${u}% = ${f2(T*ten)} + ${f2(u*one)} = ${f2(res)}`});
   S.push({l:'Resultado',c:`El ${p}% de ${f2(N)} es <span class="hl">${f2(res)}</span>`,st:2,tens:1,zoom:u>0?1:0,fin:1,sum:`${f2(res)}<small>Comprueba con decimal: ${f2(p/100)} × ${f2(N)} = ${f2(res)}</small>`});
   PC.steps=S;$('#pcDots').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-label="Ir al paso ${i+1}"></button>`).join('');pcShow(0)}
-function pcShow(i){PC.i=i;const s=PC.steps[i],bar=$('#pcBar');
+function pcShow(i){PC.i=i;const s=PC.steps[i],bar=$('#pcBar'),trick=PC.mode==='t';bar.hidden=trick;$('#pcTotRow').hidden=trick;$('#pcTrick').hidden=!trick;if(trick)pcTrickState(s);
   $('#pcStepLbl').textContent=`${s.l} · ${i+1} de ${PC.steps.length}`;$('#pcCap').innerHTML=s.c;
   bar.classList.toggle('full',s.st>=1);bar.classList.toggle('split',s.st>=2);
   [...bar.children].forEach((b,k)=>{b.classList.toggle('on',!!s.tens&&k<PC.T);b.classList.toggle('pick',!!s.zoom&&k===PC.T)});
@@ -4119,7 +4269,7 @@ function pcShow(i){PC.i=i;const s=PC.steps[i],bar=$('#pcBar');
   [...$('#pcBar2').children].forEach((b,k)=>b.classList.toggle('on2',!!s.zoom&&k<PC.u));
   $('#pcSum').innerHTML=s.sum||'';$('#pcDots').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));
   $('#pcPrev').disabled=i===0;$('#pcNext').disabled=i===PC.steps.length-1;
-  if(s.fin){burstAt($('#pcSum'),40);snd('lvl');const key=PC.p+'|'+PC.N;if(!PC.done.has(key)){PC.done.add(key);xp(3,null,true)}}else if(i)snd('pop')}
+  if(s.fin){burstAt($('#pcSum'),40);snd('lvl');const key=PC.mode+PC.p+'|'+PC.N;if(!PC.done.has(key)){PC.done.add(key);xp(3,null,true)}}else if(i)snd('pop')}
 function pcPause(){clearTimeout(PC.timer);PC.playing=false;$('#pcPlay').textContent='▶ Reproducir'}
 function pcTick(){PC.timer=setTimeout(()=>{if(!PC.playing)return;if(PC.i<PC.steps.length-1){pcShow(PC.i+1);pcTick()}else pcPause()},REDUCE?2200:3000)}
 $('#pcPlay').addEventListener('click',()=>{if(PC.playing){pcPause();return}if(PC.i>=PC.steps.length-1)pcShow(0);PC.playing=true;$('#pcPlay').textContent='⏸ Pausa';pcTick()});
@@ -4130,6 +4280,33 @@ $('#pcDots').addEventListener('click',e=>{const b=e.target.closest('[data-i]');i
 $('#pcPresets').innerHTML=[[35,80],[15,60],[25,200],[8,50],[70,340],[12,250],[5,90],[100,45]].map(([p,n])=>`<button class="chip2" data-p="${p}" data-n="${n}">${p}% de ${n}</button>`).join('');
 $('#pcPresets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;$('#pcP').value=b.dataset.p;$('#pcN').value=b.dataset.n;pcPause();pcBuild();PC.playing=true;$('#pcPlay').textContent='⏸ Pausa';pcTick()});
 pcBuild();
+
+/* Truco del video: el % significa "tachar dos ceros" */
+const pl=v=>String(+(+v).toFixed(4));
+function pcBuildTrick(p,N){Object.assign(PC,{p,N});const prod=+(p*N).toFixed(6),res=+(prod/100).toFixed(6),zeros=Number.isInteger(prod)&&prod%100===0&&prod>0;
+  $('#pcTrick').innerHTML=`<div class="pkrow"><div class="pkpct" style="--d:${String(p).length}"><span class="pknum">${p}</span><span class="o1"></span><span class="sl"></span><span class="o2"></span><span class="one">1</span></div><span class="pkop">×</span><span class="pkN">${f2(N)}</span></div><div class="pkprod" id="pkProd" aria-live="polite"></div>`;
+  PC.prod=prod;PC.res=res;PC.zeros=zeros;
+  PC.steps=[{l:'El problema',c:`¿Cuánto es el <span class="hl">${p}%</span> de <span class="hl">${f2(N)}</span>?`,tk:0},
+    {l:'Paso 1 · Mira el símbolo',c:'El símbolo <span class="hl">%</span> es una rayita con <span class="hl">dos ceros</span>.',tk:1},
+    {l:'Paso 2 · % significa dividir entre 100',c:`La rayita se acuesta y los dos ceros se ponen abajo con un 1: <span class="hl">${p}% = ${p}/100</span>`,tk:2},
+    {l:'Paso 3 · Multiplica',c:`Multiplica los números como si no hubiera %: ${p} × ${f2(N)} = <span class="hl">${pl(prod)}</span>`,tk:3},
+    {l:'Paso 4 · '+(zeros?'Tacha dos ceros':'Recorre el punto'),c:zeros?`Dividir entre 100 es <span class="hl">tachar dos ceros</span>: ${pl(prod)} → ${pl(res)}`:`Aquí no hay dos ceros que tachar: <span class="hl">recorre el punto decimal dos lugares</span> a la izquierda. ${pl(prod)} → ${pl(res)}`,tk:4},
+    {l:'Resultado',c:`El ${p}% de ${f2(N)} es <span class="hl">${pl(res)}</span>`,tk:5,fin:1,sum:`${pl(res)}<small>Comprueba con el método de bloques: da lo mismo.</small>`}];
+  $('#pcDots').innerHTML=PC.steps.map((s,i)=>`<button data-i="${i}" aria-label="Ir al paso ${i+1}"></button>`).join('');pcShow(0)}
+function pcTrickState(s){const pk=$('#pcTrick .pkpct'),pr=$('#pkProd');if(!pk)return;pk.classList.toggle('hi',s.tk===1);pk.classList.toggle('fr',s.tk>=2);
+  const P=String(PC.prod),digs=t=>[...t].map(ch=>`<span>${ch}</span>`).join('');
+  if(s.tk<3){pr.innerHTML='';return}
+  if(s.tk===3){pr.innerHTML=`<span class="pkin">${digs(P)}</span>`;return}
+  if(pr.dataset.done===String(PC.p+'|'+PC.N)&&s.tk===5)return;
+  if(PC.zeros){const a=P.slice(0,-2);pr.innerHTML=`<span class="pkin">${digs(a)}<span class="x" style="--dl:.1s">0</span><span class="x" style="--dl:.5s">0</span></span><span class="arr">→</span><span class="pkres pkin" style="animation-delay:.9s">${pl(PC.res)}</span>`}
+  else{const R=pl(PC.res),i=R.indexOf('.');pr.innerHTML=`<span class="pkin" style="opacity:.6">${digs(P)}</span><span class="arr">→</span><span class="pkres">${i<0?R:`${R.slice(0,i)}<b class="dot">.</b>${R.slice(i+1)}`}</span><span class="hop" aria-hidden="true">↶↶</span>`}
+  pr.dataset.done=String(PC.p+'|'+PC.N)}
+$('#pcMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;PC.mode=b.dataset.m;$('#pcMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pcPause();pcBuild();snd('pop')});
+function pcE6(p,N){const prod=p*N,res=prod/100;return{tag:'Tachar dos ceros',title:`Calcula el ${p}% de ${N} con el truco del símbolo %`,steps:[
+    {t:'c',o:shuffle(['÷ 100','× 100','+ 100']),a:'÷ 100',p:'El símbolo % es una rayita con dos ceros. ¿Qué significa?',h:'Porcentaje es "por cada cien".',ok:`% = ÷ 100, así que ${p}% = ${p}/100.`},
+    {t:'n',a:prod,p:`Multiplica sin el %: ${p} × ${N} = ?`,h:`Multiplica ${p} × ${N}.`,ok:`${p} × ${N} = ${prod}`},
+    {t:'n',a:res,p:`Ahora tacha dos ceros (÷ 100): ${prod} → ?`,h:'Quita los dos ceros del final.',ok:`${prod} → ${res}`}],
+    done:`${p}% de ${N} = ${p} × ${N} ÷ 100 = ${prod} ÷ 100 = <b>${res}</b>`}}
 
 /* Tienda */
 let pcMode='d',pcPct=25;
@@ -4182,9 +4359,9 @@ function pcE5(a,b){const r=r2(a*b/100);return{tag:'Truco del intercambio',title:
     {t:'n',a:r,p:`Calcula el ${b}% de ${a}:`,h:b===50?`El 50% es la mitad de ${a}.`:b===25?`El 25% es la cuarta parte de ${a}.`:`${a} × ${b} ÷ 100.`,ok:`= ${f2(r)}`}],
     done:`${a}% de ${b} = ${b}% de ${a} = <b>${f2(r)}</b>`}}
 StepSet({key:'pcx',list:'#pcList',prog:'#pcProg',progTxt:'#pcProgTxt',btn:'#pcNew',
-  def:()=>[pcE1(35,80),pcE2(480,25,'Una mochila'),pcE3(250),pcE4(34,40),pcE5(8,50)],
+  def:()=>[pcE1(35,80),pcE6(15,60),pcE2(480,25,'Una mochila'),pcE3(250),pcE4(34,40),pcE5(8,50)],
   gen:()=>{let p;do{p=rnd(11,95)}while(p%10===0);const t=pick([20,25,40,50]);
-    return[pcE1(p,pick([40,60,80,120,200,250,300])),pcE2(20*rnd(5,60),pick([10,15,20,25,30,40]),pick(['Unos tenis','Una sudadera','Unos audífonos','Una patineta'])),pcE3(pick([50,100,150,200,250,300,350,400,500])),pcE4(rnd(Math.ceil(t/2),t),t),pcE5(pick([4,8,12,16,18,24]),pick([25,50]))]}});
+    return[pcE1(p,pick([40,60,80,120,200,250,300])),pcE6(pick([5,15,25,35,45,55,65,75,85]),20*rnd(2,15)),pcE2(20*rnd(5,60),pick([10,15,20,25,30,40]),pick(['Unos tenis','Una sudadera','Unos audífonos','Una patineta'])),pcE3(pick([50,100,150,200,250,300,350,400,500])),pcE4(rnd(Math.ceil(t/2),t),t),pcE5(pick([4,8,12,16,18,24]),pick([25,50]))]}});
 
 /* Juego: Rebajas relámpago */
 (function(){
@@ -4500,6 +4677,153 @@ StepSet({key:'cgx',list:'#cgList',prog:'#cgProg',progTxt:'#cgProgTxt',btn:'#cgNe
   gen:()=>{const s=pick([[3,4,5],[4,5,6],[5,6,7],[6,8,10],[2,3,4]]),a=pick([30,40,45,50,55,60]),b=pick([35,60,65,70,75]);
     return[cgE1(s,pick([2,3])),cgE2(pick([1.5,1.6,1.8]),pick([1,2,3]),pick([6,9,12,15,18])),cgE3(),cgE4(a,b===a?b+5:b),cgE1(pick([[4,6,8],[6,8,10],[8,10,12],[2,4,6]].filter(t=>t[0]+t[1]>t[2])),pick([1.5,2.5]))]}});
 
+/* =========================================================
+   RAZONES TRIGONOMÉTRICAS
+   ========================================================= */
+const DEG=PI/180,f4=v=>fmt(+(+v).toFixed(4),4);
+let trSwap=false;
+function trLab(){const a=+$('#trA').value,H=+$('#trH').value,t=a*DEG,adj=H*Math.cos(t),op=H*Math.sin(t);$('#trAo').textContent=a+'°';$('#trHo').textContent=H;
+  const px=Math.min(15,262/H),ox=36,oy=280,A=[ox,oy],B=[ox+adj*px,oy],C=[ox+adj*px,oy-op*px];
+  const ang=trSwap?90-a:a,V=trSwap?C:A,O=trSwap?(Number(adj).toFixed(2)):0;
+  const CO=trSwap?adj:op,CA=trSwap?op:adj,colH='var(--tc)',colO='var(--pop1)',colA='var(--pop2)';
+  const sideH=`<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="${colH}" stroke-width="5" stroke-linecap="round"/>`;
+  const vert=`<line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="${trSwap?colA:colO}" stroke-width="5" stroke-linecap="round"/>`;
+  const hor=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${trSwap?colO:colA}" stroke-width="5" stroke-linecap="round"/>`;
+  const L=(x,y,t,c,an='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12.5" fill="${c}" paint-order="stroke" stroke="var(--surface)" stroke-width="4">${t}</text>`;
+  let arc;if(!trSwap){const r=30;arc=`<path d="M${A[0]+r} ${A[1]}A${r} ${r} 0 0 0 ${(A[0]+r*Math.cos(t)).toFixed(1)} ${(A[1]-r*Math.sin(t)).toFixed(1)}" fill="none" stroke="#F59E0B" stroke-width="3"/>`+L(A[0]+r+12,A[1]-8,'θ','#D97706','start')}
+  else{const r=26,u1=[A[0]-C[0],A[1]-C[1]],l=Math.hypot(...u1),p1=[C[0]+u1[0]/l*r,C[1]+u1[1]/l*r];arc=`<path d="M${C[0]} ${C[1]+r}A${r} ${r} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}" fill="none" stroke="#F59E0B" stroke-width="3"/>`+L(C[0]-10,C[1]+r+16,'θ','#D97706','end')}
+  const rk=Math.min(14,op*px*.3,adj*px*.3);
+  let s=`<polygon points="${A.join(',')} ${B.join(',')} ${C.join(',')}" fill="color-mix(in srgb,var(--tc) 10%,transparent)"/>${hor}${vert}${sideH}<path d="M${B[0]-rk} ${B[1]}v${-rk}h${rk}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>${arc}`;
+  s+=L((A[0]+B[0])/2,oy+18,`${trSwap?'opuesto':'adyacente'} ${f2(adj)}`,trSwap?colO:colA)+L(B[0]+6,(B[1]+C[1])/2,`${trSwap?'adyacente':'opuesto'} ${f2(op)}`,trSwap?colA:colO,'start')+(()=>{const mx=(A[0]+C[0])/2-Math.sin(t)*14,my=(A[1]+C[1])/2-Math.cos(t)*14;return`<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" transform="rotate(${(-a).toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)})" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12.5" fill="${colH}" paint-order="stroke" stroke="var(--surface)" stroke-width="4">hipotenusa ${H}</text>`})();
+  $('#trSvg').innerHTML=s;
+  const tt=ang*DEG,R=92,cx=120,cy=120,px2=cx+R*Math.cos(tt),py2=cy-R*Math.sin(tt);
+  let c=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M${cx-R-8} ${cy}H${cx+R+8}M${cx} ${cy-R-8}V${cy+R+8}" stroke="var(--muted)" stroke-width="1.2"/>
+    <polygon points="${cx},${cy} ${px2.toFixed(1)},${cy} ${px2.toFixed(1)},${py2.toFixed(1)}" fill="color-mix(in srgb,var(--tc) 14%,transparent)"/>
+    <line x1="${cx}" y1="${cy}" x2="${px2.toFixed(1)}" y2="${cy}" stroke="var(--pop2)" stroke-width="4"/><line x1="${px2.toFixed(1)}" y1="${cy}" x2="${px2.toFixed(1)}" y2="${py2.toFixed(1)}" stroke="var(--pop1)" stroke-width="4"/>
+    <line x1="${cx}" y1="${cy}" x2="${px2.toFixed(1)}" y2="${py2.toFixed(1)}" stroke="var(--tc)" stroke-width="3"/><circle cx="${px2.toFixed(1)}" cy="${py2.toFixed(1)}" r="5" fill="var(--vertex)" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="${cx}" y="${cy+R+20}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="var(--muted)">Círculo de radio 1</text><text x="${cx}" y="${cy+R+34}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="var(--muted)">punto = (cos θ, sen θ)</text>`;
+  $('#trCirc').innerHTML=c;
+  const sn=CO/H,cs=CA/H,tn=CO/CA;
+  $('#trRead').innerHTML=`<div class="trvals"><div style="--c:var(--pop1)"><span>sen ${ang}°</span><b>${f4(sn)}</b><small>${f2(CO)} ÷ ${H}</small></div><div style="--c:var(--pop2)"><span>cos ${ang}°</span><b>${f4(cs)}</b><small>${f2(CA)} ÷ ${H}</small></div><div style="--c:var(--tc)"><span>tan ${ang}°</span><b>${f4(tn)}</b><small>${f2(CO)} ÷ ${f2(CA)}</small></div></div>
+    <p class="pt" style="margin-top:10px">${trSwap?`Desde el otro ángulo (${ang}°) los catetos <b>cambian de nombre</b>: el que antes era adyacente ahora es opuesto. La hipotenusa sigue igual.`:`Cambia la hipotenusa y verás que los tres números no se mueven: el seno de ${a}° siempre vale ${f4(sn)}.`}</p>
+    <p class="pt">Dato curioso: sen θ = cos (90° − θ). Aquí sen ${ang}° = cos ${90-ang}° = ${f4(sn)}.</p>`;
+  document.querySelectorAll('#tr-lab .chip2').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===a))}
+['#trA','#trH'].forEach(id=>$(id).addEventListener('input',trLab));
+$('#trSwap').addEventListener('click',e=>{trSwap=!trSwap;e.currentTarget.setAttribute('aria-pressed',trSwap);snd('pop');trLab()});
+document.querySelectorAll('#tr-lab .chip2').forEach(b=>b.addEventListener('click',()=>{$('#trA').value=b.dataset.a;trLab()}));
+trLab();
+
+let trK='h';
+function trSolve(){const a=+$('#trSA').value,t=a*DEG,v=Math.max(.1,+$('#trSV').value||1),sn=Math.sin(t),cs=Math.cos(t),tn=Math.tan(t);$('#trSAo').textContent=a+'°';
+  document.querySelectorAll('#tr-resolver [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===trK));
+  let H,CA,CO,st;
+  if(trK==='h'){H=v;CO=H*sn;CA=H*cs;st=[['Opuesto',`Uso <b>seno</b> (opuesto y hipotenusa): CO = H × sen ${a}° = ${f2(H)} × ${f4(sn)} = <b>${f2(CO)}</b>`],['Adyacente',`Uso <b>coseno</b> (adyacente y hipotenusa): CA = H × cos ${a}° = ${f2(H)} × ${f4(cs)} = <b>${f2(CA)}</b>`]]}
+  else if(trK==='a'){CA=v;CO=CA*tn;H=CA/cs;st=[['Opuesto',`Uso <b>tangente</b> (opuesto y adyacente): CO = CA × tan ${a}° = ${f2(CA)} × ${f4(tn)} = <b>${f2(CO)}</b>`],['Hipotenusa',`Uso <b>coseno</b>: H = CA ÷ cos ${a}° = ${f2(CA)} ÷ ${f4(cs)} = <b>${f2(H)}</b>`]]}
+  else{CO=v;CA=CO/tn;H=CO/sn;st=[['Adyacente',`Uso <b>tangente</b>: CA = CO ÷ tan ${a}° = ${f2(CO)} ÷ ${f4(tn)} = <b>${f2(CA)}</b>`],['Hipotenusa',`Uso <b>seno</b>: H = CO ÷ sen ${a}° = ${f2(CO)} ÷ ${f4(sn)} = <b>${f2(H)}</b>`]]}
+  $('#trSolve').innerHTML=`<div class="big" style="font-size:clamp(1.2rem,2.8vw,1.7rem)">H = ${f2(H)} · CA = ${f2(CA)} · CO = ${f2(CO)}</div>
+    <div class="stp">${st.map(([k,x])=>`<span class="k">${k}</span><span>${x}</span>`).join('')}<span class="k">Comprueba</span><span>${M(`${f2(CA)}² + ${f2(CO)}² ≈ ${f2(H)}²`)} (Pitágoras)</span></div>`}
+$('#trSA').addEventListener('input',trSolve);$('#trSV').addEventListener('input',trSolve);
+document.querySelectorAll('#tr-resolver [data-k]').forEach(b=>b.addEventListener('click',()=>{trK=b.dataset.k;trSolve()}));
+trSolve();
+
+function trClino(){const d=+$('#trCd').value,a=+$('#trCa').value,eye=1.5,h=d*Math.tan(a*DEG),Ht=h+eye;$('#trCdo').textContent=d+' m';$('#trCao').textContent=a+'°';
+  const gy=270,px=Math.min(480/(d+6),240/Ht),x0=70,bx=x0+d*px,ey=gy-eye*px,ty=gy-Ht*px;
+  let s=`<rect x="0" y="${gy}" width="640" height="30" fill="color-mix(in srgb,var(--ok) 28%,var(--surface))"/>
+    <rect x="${bx}" y="${ty}" width="${Math.max(40,60)}" height="${gy-ty}" fill="color-mix(in srgb,var(--tc) 30%,var(--surface))" stroke="var(--ink)" stroke-width="2"/>`;
+  for(let y=ty+12;y<gy-14;y+=22)s+=`<rect x="${bx+10}" y="${y}" width="14" height="10" fill="#9DD8FF"/><rect x="${bx+34}" y="${y}" width="14" height="10" fill="#9DD8FF"/>`;
+  s+=`<line x1="${x0}" y1="${ey}" x2="${bx}" y2="${ty}" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="7 5"/><line x1="${x0}" y1="${ey}" x2="${bx}" y2="${ey}" stroke="var(--pop2)" stroke-width="2.5"/><line x1="${bx}" y1="${ey}" x2="${bx}" y2="${ty}" stroke="var(--pop1)" stroke-width="4"/>`;
+  const r=34;s+=`<path d="M${x0+r} ${ey}A${r} ${r} 0 0 0 ${(x0+r*Math.cos(a*DEG)).toFixed(1)} ${(ey-r*Math.sin(a*DEG)).toFixed(1)}" fill="none" stroke="#D97706" stroke-width="3"/>`;
+  const hh=eye*px;s+=`<g stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none"><circle cx="${x0}" cy="${gy-hh+hh*.09}" r="${Math.max(3,hh*.09)}" fill="var(--surface)"/><path d="M${x0} ${gy-hh*.82}V${gy-hh*.4}L${x0-hh*.1} ${gy}M${x0} ${gy-hh*.4}L${x0+hh*.1} ${gy}"/></g>`;
+  const T=(x,y,t,c,an='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" font-family="JetBrains Mono,monospace" font-weight="800" font-size="13" fill="${c}" paint-order="stroke" stroke="var(--surface)" stroke-width="4">${t}</text>`;
+  s+=T(x0+r+14,ey-6,a+'°','#D97706','start')+T((x0+bx)/2,ey+16,d+' m','var(--pop2)')+T(bx-6,(ey+ty)/2,'h = '+f2(h)+' m','var(--pop1)','end')+T(x0-8,gy-hh/2,'1.5 m','var(--ink)','end');
+  $('#trClSvg').innerHTML=s;
+  $('#trClRead').innerHTML=`<div class="big" style="font-size:clamp(1.5rem,3.4vw,2.2rem)">El edificio mide ${f2(Ht)} m</div>
+    <div class="stp"><span class="k">Razón</span><span>Conozco el adyacente (${d} m) y busco el opuesto: uso <b>tangente</b>.</span>
+    <span class="k">Cálculo</span><span>${M(`h = ${d} × tan ${a}° = ${d} × ${f4(Math.tan(a*DEG))} = ${f2(h)} m`)}</span>
+    <span class="k">Ojos</span><span>Se suma la altura de los ojos: ${M(`${f2(h)} + 1.5 = ${f2(Ht)} m`)}</span></div>`}
+['#trCd','#trCa'].forEach(id=>$(id).addEventListener('input',trClino));trClino();
+
+/* Ejercicios */
+function trE1(o,a,h){return{tag:'Calcular las razones',title:`Un triángulo rectángulo tiene catetos ${o} (opuesto a θ) y ${a} (adyacente a θ), e hipotenusa ${h}. Calcula sen θ, cos θ y tan θ.`,steps:[
+    {t:'c',o:shuffle([String(h),String(o),String(a)]),a:String(h),p:'¿Cuánto mide la hipotenusa?',h:'Es el lado más largo.',ok:`H = ${h}`},
+    {t:'f',a:[o,h],p:'sen θ = opuesto ÷ hipotenusa = ?',h:`${o}/${h}`,ok:`sen θ = ${o}/${h} = ${f4(o/h)}`},
+    {t:'f',a:[a,h],p:'cos θ = adyacente ÷ hipotenusa = ?',h:`${a}/${h}`,ok:`cos θ = ${a}/${h} = ${f4(a/h)}`},
+    {t:'f',a:[o,a],p:'tan θ = opuesto ÷ adyacente = ?',h:`${o}/${a}`,ok:`tan θ = ${o}/${a} = ${f4(o/a)}`}],
+    done:`sen θ = ${FR(o,h)}, cos θ = ${FR(a,h)}, tan θ = ${FR(o,a)}`}}
+function trE2(H,ang){const s=ang===30?.5:ang===45?.707:.866,v=r2(H*s);return{tag:'Cateto opuesto',title:`La hipotenusa mide ${H} cm y el ángulo θ es de ${ang}°. ¿Cuánto mide el cateto opuesto? (sen ${ang}° ≈ ${s})`,steps:[
+    {t:'c',o:['Seno','Coseno','Tangente'],a:'Seno',p:'Conoces la hipotenusa y buscas el opuesto. ¿Qué razón usas?',h:'CO-H: opuesto entre hipotenusa.',ok:`Seno: sen ${ang}° = CO ÷ ${H}`},
+    {t:'n',a:v,tol:.011,p:`Despeja: CO = ${H} × sen ${ang}° = ${H} × ${s} = ?`,h:`Multiplica ${H} × ${s}.`,ok:`CO = ${f2(v)} cm`}],
+    done:`CO = ${H} × sen ${ang}° = <b>${f2(v)} cm</b>`}}
+function trE3(d,ang,tv){const h=r2(d*tv);return{tag:'Altura con tangente',title:`Desde ${d} m de un árbol, se ve su punta con un ángulo de elevación de ${ang}°. ¿Cuánto mide el árbol (sin contar la estatura)? (tan ${ang}° ≈ ${tv})`,steps:[
+    {t:'c',o:['Tangente','Seno','Coseno'],a:'Tangente',p:'Conoces el adyacente (la distancia) y buscas el opuesto (la altura). ¿Qué razón usas?',h:'CO-CA: opuesto entre adyacente.',ok:`Tangente: tan ${ang}° = h ÷ ${d}`},
+    {t:'n',a:h,tol:.011,p:`h = ${d} × ${tv} = ?`,h:`Multiplica ${d} × ${tv}.`,ok:`h = ${f2(h)} m`}],
+    done:`h = ${d} × tan ${ang}° = <b>${f2(h)} m</b>`}}
+function trE4(L,ang){const c=ang===60?.5:ang===45?.707:.866,v=r2(L*c);return{tag:'Escalera',title:`Una escalera de ${L} m forma un ángulo de ${ang}° con el piso. ¿A qué distancia de la pared está su base? (cos ${ang}° ≈ ${c})`,steps:[
+    {t:'c',o:['Coseno','Seno','Tangente'],a:'Coseno',p:'La escalera es la hipotenusa y la distancia en el piso es el cateto adyacente. ¿Qué razón usas?',h:'CA-H: adyacente entre hipotenusa.',ok:`Coseno: cos ${ang}° = d ÷ ${L}`},
+    {t:'n',a:v,tol:.011,p:`d = ${L} × ${c} = ?`,h:`Multiplica ${L} × ${c}.`,ok:`d = ${f2(v)} m`}],
+    done:`d = ${L} × cos ${ang}° = <b>${f2(v)} m</b>`}}
+function trE5(o,h){const s=o/h,ang=s===.5?30:Math.abs(s-.707)<.01?45:60;return{tag:'Encontrar el ángulo',title:`El cateto opuesto mide ${o} y la hipotenusa ${h}. ¿Cuánto mide el ángulo θ?`,steps:[
+    {t:'n',a:r2(s),tol:.006,p:`sen θ = ${o} ÷ ${h} = ? (con decimales)`,h:`Divide ${o} entre ${h}.`,ok:`sen θ = ${f2(s)}`},
+    {t:'c',o:['30°','45°','60°'],a:ang+'°',p:'Busca en la tabla de ángulos notables qué ángulo tiene ese seno:',h:'sen 30° = 0.5, sen 45° ≈ 0.707, sen 60° ≈ 0.866.',ok:`θ = ${ang}° (en calculadora: sin⁻¹(${f2(s)}))`}],
+    done:`sen θ = ${f2(s)} → <b>θ = ${ang}°</b>`}}
+StepSet({key:'trx',list:'#trList',prog:'#trProg',progTxt:'#trProgTxt',btn:'#trNew',
+  def:()=>[trE1(3,4,5),trE2(10,30),trE3(20,35,.7),trE4(6,60),trE5(5,10)],
+  gen:()=>{const t=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25]]),sw=Math.random()<.5;const ang3=pick([[20,.364],[35,.7],[40,.839],[50,1.192],[25,.466]]);
+    const e5=pick([[4,8],[6,12],[7,14],[9,18]]);
+    return[trE1(sw?t[1]:t[0],sw?t[0]:t[1],t[2]),trE2(pick([8,12,14,20,24]),pick([30,45,60])),trE3(pick([10,15,20,25,30]),ang3[0],ang3[1]),trE4(pick([4,5,6,8,10]),pick([30,45,60])),trE5(...e5)]}});
+
+/* Juego: Identifica el lado */
+(function(){
+  let q,combo,streak;
+  const g=Shell($('#gSide'),{key:'side',title:'Identifica el lado',how:'Aparece un triángulo rectángulo girado, con el ángulo θ marcado y un lado pintado de amarillo. ¿Es el opuesto, el adyacente o la hipotenusa? Tienes 45 segundos.',start});
+  function make(){const a=rnd(25,65)*DEG,P=[[0,0],[Math.cos(a),0],[Math.cos(a),Math.sin(a)]],at=pick([0,2]),side=rnd(0,2),th=Math.random()*2*PI,fl=Math.random()<.5?-1:1;
+    // lados: 0 = P0P1, 1 = P1P2, 2 = P2P0 (hipotenusa)
+    let ans;if(side===2)ans='Hipotenusa';else if(at===0)ans=side===0?'Adyacente':'Opuesto';else ans=side===1?'Adyacente':'Opuesto';
+    return{P,at,side,th,fl,ans}}
+  function draw(){const{P,at,side,th,fl}=q,gx=(P[0][0]+P[1][0]+P[2][0])/3,gy=(P[0][1]+P[1][1]+P[2][1])/3,S=170,cx=300,cy=125;
+    const Q=P.map(p=>{const x=(p[0]-gx)*fl,y=p[1]-gy;return[cx+(x*Math.cos(th)-y*Math.sin(th))*S,cy-(x*Math.sin(th)+y*Math.cos(th))*S]});
+    let s=`<polygon points="${Q.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="rgba(255,255,255,.14)" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>`;
+    const e=[[0,1],[1,2],[2,0]][side];s+=`<line x1="${Q[e[0]][0].toFixed(1)}" y1="${Q[e[0]][1].toFixed(1)}" x2="${Q[e[1]][0].toFixed(1)}" y2="${Q[e[1]][1].toFixed(1)}" stroke="#FFE15A" stroke-width="9" stroke-linecap="round"/>`;
+    const V=Q[1],u1=[Q[0][0]-V[0],Q[0][1]-V[1]],u2=[Q[2][0]-V[0],Q[2][1]-V[1]],l1=Math.hypot(...u1),l2=Math.hypot(...u2),k=14;
+    s+=`<path d="M${(V[0]+u1[0]/l1*k).toFixed(1)} ${(V[1]+u1[1]/l1*k).toFixed(1)}L${(V[0]+u1[0]/l1*k+u2[0]/l2*k).toFixed(1)} ${(V[1]+u1[1]/l1*k+u2[1]/l2*k).toFixed(1)}L${(V[0]+u2[0]/l2*k).toFixed(1)} ${(V[1]+u2[1]/l2*k).toFixed(1)}" fill="none" stroke="#FFFFFF" stroke-width="2"/>`;
+    const W=Q[at],n1=Q[at===0?1:1],n2=Q[at===0?2:0],w1=[n1[0]-W[0],n1[1]-W[1]],w2=[n2[0]-W[0],n2[1]-W[1]],m1=Math.hypot(...w1),m2=Math.hypot(...w2),R=34,p1=[W[0]+w1[0]/m1*R,W[1]+w1[1]/m1*R],p2=[W[0]+w2[0]/m2*R,W[1]+w2[1]/m2*R],cr=w1[0]*w2[1]-w1[1]*w2[0];
+    const bis=[(w1[0]/m1+w2[0]/m2),(w1[1]/m1+w2[1]/m2)],bl=Math.hypot(...bis);
+    s+=`<path d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}A${R} ${R} 0 0 ${cr>0?1:0} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" fill="none" stroke="#FF9BCB" stroke-width="4"/>
+      <text x="${(W[0]+bis[0]/bl*54).toFixed(1)}" y="${(W[1]+bis[1]/bl*54+7).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="22" fill="#FF9BCB">θ</text>`;
+    return`<svg class="tripair" viewBox="0 0 600 250" role="img" aria-label="Triángulo con un lado pintado">${s}</svg>`}
+  function start(){combo=1;streak=0;countdown(g,45,()=>g.end());next()}
+  function next(){if(!g.running)return;q=make();delete g.stage.dataset.lock;g.x('Combo x'+combo);
+    g.stage.innerHTML=`<div class="gsub">¿Qué es el lado amarillo respecto al ángulo θ?</div>${draw()}<div class="sorter tri3">${['Opuesto','Adyacente','Hipotenusa'].map(o=>`<button class="gopt" data-v="${o}">${o}</button>`).join('')}</div><div class="gfb"></div>`;
+    g.stage.querySelectorAll('.gopt').forEach(b=>b.onclick=()=>answer(b))}
+  function answer(b){if(!g.running||g.stage.dataset.lock)return;g.stage.dataset.lock=1;const fb=g.stage.querySelector('.gfb');
+    const why=q.ans==='Hipotenusa'?'Está frente al ángulo recto: es la hipotenusa.':q.ans==='Opuesto'?'Está enfrente de θ y no lo toca: es el opuesto.':'Toca al ángulo θ y no es la hipotenusa: es el adyacente.';
+    g.stage.querySelectorAll('.gopt').forEach(x=>{if(x.dataset.v===q.ans)x.classList.add('right')});
+    if(b.dataset.v===q.ans){snd('ok');streak++;if(streak%3===0){combo=Math.min(5,combo+1);g.float('¡Combo x'+combo+'!',g.stage.querySelector('svg'),'#7CF0FF')}g.add(10*combo,b);fb.textContent=why;g.later(next,800)}
+    else{b.classList.add('wrong');snd('bad');streak=0;combo=1;g.x('Combo x1');fb.textContent=why;g.later(next,2200)}}
+})();
+
+/* Juego: Seno, coseno o tangente */
+(function(){
+  const TR=[[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25],[9,12,15],[20,21,29]];let q,combo,streak;
+  const g=Shell($('#gRatio'),{key:'ratio',title:'Seno, coseno y tangente',how:'Lee las medidas del triángulo y elige el valor de la razón que se pide. Recuerda: CO-H, CA-H, CO-CA. Tienes 60 segundos.',start});
+  function make(){const t=pick(TR),sw=Math.random()<.5,o=sw?t[1]:t[0],a=sw?t[0]:t[1],h=t[2],r=pick(['sen','cos','tan']),ans=r==='sen'?`${o}/${h}`:r==='cos'?`${a}/${h}`:`${o}/${a}`;
+    const opts=[...new Set([ans,`${o}/${h}`,`${a}/${h}`,`${o}/${a}`,`${a}/${o}`,`${h}/${o}`])].slice(0,4);if(!opts.includes(ans))opts[0]=ans;return{o,a,h,r,ans,opts:shuffle(opts)}}
+  function draw(){const{o,a,h}=q,S=Math.min(300/a,170/o),x0=150,y0=215,B=[x0+a*S,y0],C=[x0+a*S,y0-o*S];
+    const T=(x,y,t,c,an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}" font-family="JetBrains Mono,monospace" font-weight="800" font-size="18" fill="${c}">${t}</text>`;
+    return`<svg class="tripair" viewBox="0 0 600 240" role="img" aria-label="Triángulo con medidas"><polygon points="${x0},${y0} ${B.join(',')} ${C.join(',')}" fill="rgba(255,255,255,.14)" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M${B[0]-14} ${y0}v-14h14" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M${x0+34} ${y0}A34 34 0 0 0 ${(x0+34*a/h).toFixed(1)} ${(y0-34*o/h).toFixed(1)}" fill="none" stroke="#FF9BCB" stroke-width="4"/>
+      ${T(x0+48,y0-8,'θ','#FF9BCB','start')}${T((x0+B[0])/2,y0+24,a,'#7CF0FF')}${T(B[0]+10,(y0+C[1])/2,o,'#FFE15A','start')}${T((x0+C[0])/2-12,(y0+C[1])/2-10,h,'#FFFFFF','end')}</svg>`}
+  function start(){combo=1;streak=0;countdown(g,60,()=>g.end());next()}
+  function next(){if(!g.running)return;q=make();delete g.stage.dataset.lock;g.x('Combo x'+combo);
+    g.stage.innerHTML=`${draw()}<div class="gq" style="font-size:clamp(1.5rem,4vw,2.2rem)">${q.r} θ = ?</div><div class="gopts">${q.opts.map(v=>`<button class="gopt" data-v="${v}">${v}</button>`).join('')}</div><div class="gfb"></div>`;
+    g.stage.querySelectorAll('.gopt').forEach(b=>b.onclick=()=>answer(b))}
+  function answer(b){if(!g.running||g.stage.dataset.lock)return;g.stage.dataset.lock=1;const fb=g.stage.querySelector('.gfb'),{o,a,h,r}=q;
+    const why=r==='sen'?`sen θ = opuesto ÷ hipotenusa = ${o}/${h}`:r==='cos'?`cos θ = adyacente ÷ hipotenusa = ${a}/${h}`:`tan θ = opuesto ÷ adyacente = ${o}/${a}`;
+    g.stage.querySelectorAll('.gopt').forEach(x=>{if(x.dataset.v===q.ans)x.classList.add('right')});
+    if(b.dataset.v===q.ans){snd('ok');streak++;if(streak%3===0){combo=Math.min(5,combo+1);g.float('¡Combo x'+combo+'!',g.stage.querySelector('.gq'),'#7CF0FF')}g.add(10*combo,b);fb.textContent=why;g.later(next,900)}
+    else{b.classList.add('wrong');snd('bad');streak=0;combo=1;g.x('Combo x1');fb.textContent=why;g.later(next,2300)}}
+})();
+
 /* ---------- Navegación entre temas ---------- */
 const TOPICS={
   'cuerpos-geometricos':{num:'01',name:'Cuerpos geométricos',c:'#2563EB',g:'3D',game:'Detective de cuerpos',play:1,nav:[['c-info','Infografía'],['c-lab','Laboratorio 2D → 3D'],['c-juego','Juego'],['conceptos','Conceptos clave'],['euler','Fórmula de Euler'],['reto','Reto']]},
@@ -4518,6 +4842,7 @@ const TOPICS={
   'porcentajes':{num:'14',name:'Porcentajes',c:'#CA8A04',g:'%',game:'Rebajas relámpago',play:1,nav:[['pc-que','¿Qué es?'],['pc-anim','Animación paso a paso'],['pc-usos','Descuentos y aumentos'],['pc-juego','Juego'],['pc-ejercicios','Ejercicios paso a paso']]},
   'solidos-revolucion':{num:'15',name:'Sólidos de revolución',c:'#7E22CE',g:'↻',game:'¿Qué sólido se forma?',play:1,nav:[['sr-que','¿Qué son?'],['sr-lab','Torno de revolución'],['sr-juego','Juego'],['sr-ejercicios','Ejercicios paso a paso']]},
   'congruencia-semejanza':{num:'16',name:'Congruencia y semejanza',c:'#BE123C',g:'≅~',game:'¿Congruentes o semejantes?',play:1,nav:[['cg-que','¿Qué es?'],['cg-lab','Superponer'],['cg-criterios','Criterios'],['cg-sombras','Medir con sombras'],['cg-juego','Juego'],['cg-ejercicios','Ejercicios paso a paso']]},
+  'trigonometria':{num:'17',name:'Razones trigonométricas',c:'#4D7C0F',g:'θ',game:'Identifica el lado y Seno, coseno y tangente',play:1,multi:1,nav:[['tr-que','¿Qué son?'],['tr-lab','Laboratorio del ángulo'],['tr-resolver','Resolver un triángulo'],['tr-clino','Medir un edificio'],['tr-juegos','Juegos'],['tr-ejercicios','Ejercicios paso a paso']]},
 };
 Object.entries(TOPICS).forEach(([id,t])=>{const v=document.getElementById('v-'+id);v.style.setProperty('--tc',t.c);const h=v.querySelector('.topic-head');if(h){h.dataset.glyph=t.g;const tg=h.querySelector('.tag');if(tg)tg.textContent='Tema '+t.num}});
 $('#topicList').innerHTML=Object.entries(TOPICS).map(([id,t])=>`<li><button class="topic" data-topic="${id}" style="--tc:${t.c}" title="${t.name}"><span class="n">${t.num}</span>${t.name}</button></li>`).join('');
