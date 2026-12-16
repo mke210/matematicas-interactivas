@@ -412,7 +412,17 @@ section.block>p.lead{margin-top:12px}
 .gopt:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .gopt.right{outline:4px solid #FFFFFF;background:#3DDC84!important}
 .gopt.wrong{background:#FF5C7A!important;color:#FFFFFF}
-.gfb{min-height:1.6em;font-weight:600;text-align:center;color:#FFE15A}
+.gfb{min-height:1.6em;font-weight:700;text-align:center;color:#FFE15A;font-size:clamp(1.15rem,2.7vw,1.5rem);line-height:1.4;max-width:46ch;text-wrap:balance}
+.gfb:not(:empty){background:rgba(0,0,0,.3);border-radius:18px;padding:12px 20px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}
+.gfb .gverd{display:block;font:900 clamp(2rem,6vw,3.1rem)/1.1 var(--f-display);margin-bottom:8px;text-shadow:0 3px 0 rgba(0,0,0,.3);animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+.gfb.ok{box-shadow:inset 0 0 0 3px #3DDC84;color:#FFFFFF}
+.gfb.ok .gverd{color:#5CF29E}
+.gfb.bad{box-shadow:inset 0 0 0 3px #FF5C7A;color:#FFFFFF}
+.gfb.bad .gverd{color:#FF9BAE}
+.gfb .gans{display:block;color:#FFE15A;font-size:1.08em;margin:2px 0 6px}
+.gfb .gans b{display:inline-block;background:#3DDC84;color:#0B2B18;border-radius:10px;padding:0 10px;margin-left:4px}
+.gfb .gwhy{display:block}
+.gfb .gnext{display:block;margin:14px auto 0;font-size:1.05rem}
 .shake{animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .popin{animation:popin .4s cubic-bezier(.2,1.6,.4,1)}
@@ -4998,7 +5008,7 @@ function xp(n,msg,quiet){if(!(n>0))return;const before=lvlOf(XP);XP+=n;store.set
 function toast(html){let t=$('.toasts');if(!t){t=document.createElement('div');t.className='toasts';t.setAttribute('aria-live','polite');document.body.appendChild(t)}
   const d=document.createElement('div');d.innerHTML=html;t.appendChild(d);setTimeout(()=>d.remove(),2500);while(t.children.length>3)t.firstChild.remove()}
 let SND=store.get('snd',true)!==false,actx=null;
-function snd(type){if(!SND)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;
+let SNDV={t:'',at:0};function snd(type){if(type==='ok'||type==='bad')SNDV={t:type,at:performance.now()};if(!SND)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;
   const seq={ok:[[660,0],[990,.09]],bad:[[200,0],[150,.1]],pop:[[880,0]],lvl:[[523,0],[659,.1],[784,.2],[1046,.3]]}[type]||[[600,0]];
   seq.forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type==='bad'?'square':'triangle';o.frequency.value=f;
     g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(type==='bad'?.04:.08,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.2);
@@ -5103,7 +5113,7 @@ function Shell(root,o){
     add(v,el){g.setScore(g.score+v);if(el&&v)g.float('+'+v,el)},
     mid(h){q('[data-r=mid]').innerHTML=h},x(h){q('[data-r=x]').innerHTML=h},
     time(f){q('.g-time i').style.width=Math.max(0,Math.min(1,f))*100+'%'},
-    later(fn,ms){const t=setTimeout(fn,ms);g.timers.push(t);return t},
+    later(fn,ms){if(g.running&&ms>=500&&ms<=4000&&performance.now()-SNDV.at<40){ms=Math.max(ms,SNDV.t==='bad'?4200:1800);if(g.hold){g.hold(1);const f0=fn;fn=()=>{if(g.hold)g.hold(0);f0()}}}const t=setTimeout(fn,ms);g.timers.push(t);return t},
     stop(){g.running=false;g.timers.forEach(clearTimeout);g.timers=[];cancelAnimationFrame(g.raf);if(o.stop)o.stop(g)},
     intro(){g.over.hidden=false;g.over.innerHTML=`<h3>${o.title}</h3><p>${o.how}</p>${o.extra?o.extra():''}<button class="gbtn" data-go>¡Jugar!</button>`;g.over.querySelector('[data-go]').onclick=g.go;if(o.bindExtra)o.bindExtra(g.over)},
     go(){GAMES.forEach(x=>{if(x!==g&&x.running){x.stop();x.intro()}});g.stop();g.over.hidden=true;g.setScore(0);g.time(1);g.mid('');g.x('');delete g.stage.dataset.lock;g.stage.innerHTML='';g.running=true;snd('pop');o.start(g)},
@@ -5115,8 +5125,14 @@ function Shell(root,o){
   const bestTxt=()=>{q('[data-r=best]').textContent=o.noBest?'':'Récord '+g.best()};
   bestTxt();g.intro();GAMES.push(g);return g;
 }
-function countdown(g,secs,onEnd){const t0=performance.now();let pen=0;g.penalty=s=>{pen+=s};
-  const tick=now=>{if(!g.running)return;const left=secs-(now-t0)/1000-pen;g.time(left/secs);g.mid(Math.max(0,Math.ceil(left))+' s');
+(function(){const V={ok:'✓ ¡Correcto!',bad:'✗ Incorrecto'};
+  const fix=f=>{if(f.querySelector('.gverd'))return;if(!f.textContent.trim()){f.classList.remove('ok','bad');return}
+    const v=performance.now()-SNDV.at<600?SNDV.t:'';if(!v)return;f.classList.remove('ok','bad');f.classList.add(v);
+    const h=document.createElement('span');h.className='gverd';h.textContent=V[v];f.prepend(h)};
+  new MutationObserver(ms=>{const seen=new Set();for(const m of ms){const n=m.target.nodeType===1?m.target:m.target.parentElement;const f=n&&n.closest&&n.closest('.gfb');if(f&&!seen.has(f)){seen.add(f);fix(f)}}})
+    .observe(document.body,{childList:true,subtree:true,characterData:true})})();
+function countdown(g,secs,onEnd){const t0=performance.now();let pen=0,hold=0;g.penalty=s=>{pen+=s};g.hold=on=>{const n=performance.now();if(on){if(!hold)hold=n}else if(hold){pen-=(n-hold)/1000;hold=0}};
+  const tick=now=>{if(!g.running)return;if(hold){g.raf=requestAnimationFrame(tick);return}const left=secs-(now-t0)/1000-pen;g.time(left/secs);g.mid(Math.max(0,Math.ceil(left))+' s');
     if(left<=0){onEnd();return}g.raf=requestAnimationFrame(tick)};g.raf=requestAnimationFrame(tick)}
 
 /* =========================================================
@@ -7024,10 +7040,14 @@ function QGame(sel,o){let q,combo,streak;
   function next(){if(!g.running)return;q=o.gen();delete g.stage.dataset.lock;g.x('Combo x'+combo);
     g.stage.innerHTML=`${q.q}<div class="gopts${q.o.length===3?' tri3':''}${q.small?' qsm':''}">${q.o.map((v,i)=>`<button class="gopt" data-i="${i}">${v}</button>`).join('')}</div><div class="gfb"></div>`;
     g.stage.querySelectorAll('.gopt').forEach(b=>b.onclick=()=>answer(b))}
-  function answer(b){if(!g.running||g.stage.dataset.lock)return;g.stage.dataset.lock=1;const fb=g.stage.querySelector('.gfb');
+  function answer(b){if(!g.running||g.stage.dataset.lock)return;g.stage.dataset.lock=1;const fb=g.stage.querySelector('.gfb'),why=q.why?`<span class="gwhy">${q.why}</span>`:'';
     g.stage.querySelectorAll('.gopt').forEach(x=>{if(+x.dataset.i===q.a)x.classList.add('right')});
-    if(+b.dataset.i===q.a){snd('ok');streak++;if(streak%3===0){combo=Math.min(5,combo+1);g.float('¡Combo x'+combo+'!',g.stage.querySelector('.gq')||b,'#7CF0FF')}g.add(10*combo,b);fb.innerHTML=q.why||'';g.later(next,q.why?1000:600)}
-    else{b.classList.add('wrong');snd('bad');streak=0;combo=1;g.x('Combo x1');if(o.pen&&g.penalty)g.penalty(o.pen);fb.innerHTML=q.why||'';g.later(next,2300)}}
+    if(g.hold)g.hold(1);const go=()=>{if(!g.running)return;if(g.hold)g.hold(0);next()};
+    if(+b.dataset.i===q.a){snd('ok');streak++;if(streak%3===0){combo=Math.min(5,combo+1);g.float('¡Combo x'+combo+'!',g.stage.querySelector('.gq')||b,'#7CF0FF')}g.add(10*combo,b);
+      fb.className='gfb ok';fb.innerHTML=`<span class="gverd">✓ ¡Correcto!</span>${why}`;g.later(go,q.why?2800:1100)}
+    else{b.classList.add('wrong');snd('bad');streak=0;combo=1;g.x('Combo x1');if(o.pen&&g.penalty)g.penalty(o.pen);
+      fb.className='gfb bad';fb.innerHTML=`<span class="gverd">✗ Incorrecto</span><span class="gans">La respuesta correcta es: <b>${q.o[q.a]}</b></span>${why}<button class="gbtn gnext">Entendido, siguiente ➜</button>`;
+      const nb=fb.querySelector('.gnext');nb.onclick=go;try{nb.focus({preventScroll:true})}catch(e){}}}
   return g}
 /* sistemas 2×2 con solución entera */
 function QSys(){for(;;){const x=rnd(-5,6),y=rnd(-5,6),a=rnd(1,5)*pick([1,-1]),b=rnd(1,5)*pick([1,-1]),c=rnd(1,5)*pick([1,-1]),d=rnd(1,5)*pick([1,-1]);
@@ -9361,7 +9381,7 @@ $('#fxOps').addEventListener('click',e=>{const b=e.target.closest('[data-op]');i
 QGame('#gFx',{key:'fxg',title:'Fracciones en cruz',secs:60,how:'Suma o resta las fracciones y elige el resultado simplificado. El error más común es sumar numeradores con numeradores y denominadores con denominadores: ¡no caigas! Tienes 60 segundos.',gen(){
   let a,b,c,d;do{b=rnd(2,9);d=rnd(2,9);a=rnd(1,b-1);c=rnd(1,d-1)}while(b===d);const op=Math.random()<.6?'+':'−',s=op==='+'?1:-1;if(s<0&&a*d<c*b){[a,b,c,d]=[c,d,a,b]}
   const R=YQ(a*d+s*c*b,b*d),w=[YQ(a+s*c||1,b+d),YQ(a*d+s*c*b,b*d+1),YQ(a*c,b*d),YQ(a*b+s*c*d||1,b*d)].map(YFR);const o=QO(YFR(R),w.filter(x=>x!==YFR(R)));
-  return{q:`<div class="gsub">Resultado simplificado</div><div class="gq">${FR(a,b)} ${op} ${FR(c,d)}</div>`,o:o.o,a:o.a,why:`(${a} × ${d} ${op} ${c} × ${b})/(${b} × ${d}) = ${a*d+s*c*b}/${b*d} = ${YFR(R).replace(/<[^>]+>/g,' ').trim()}`}}});
+  return{q:`<div class="gsub">Resultado simplificado</div><div class="gq">${FR(a,b)} ${op} ${FR(c,d)}</div>`,o:o.o,a:o.a,why:`(${a} × ${d} ${op} ${c} × ${b})/(${b} × ${d}) = ${a*d+s*c*b}/${b*d} = ${R.n}/${R.d}`}}});
 
 function fxE1(a,b,c,d,op){const s=op==='+'?1:-1,N=a*d+s*c*b,D=b*d,R=YQ(N,D);return{tag:'Técnica de la x',title:`Resuelve ${M(`${FR(a,b)} ${op} ${FR(c,d)}`)} con la técnica de la x.`,steps:[
     {t:'n',a:a*d,p:`Primera flecha: ${a} × ${d} = ?`,h:'Numerador de la primera por denominador de la segunda.',ok:String(a*d)},
